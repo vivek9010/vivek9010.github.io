@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Vivek Viroja — Python & AI developer and Unreal Engine 5 game developer. Projects, skills and contact." />
+<link rel="icon" href="data:," />
+<title>Vivek Viroja · itsvivek.is-a.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Caveat:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f0e7d2; --paper:#fdf8ec; --ink:#181410; --muted:#6f6450;
+    --orange:#f2622e; --pink:#f5a7bc; --teal:#8fd0cb; --lav:#c4b3ec;
+    --yellow:#f5c84c; --peach:#f6a97c; --tape:rgba(233,199,135,.8);
+    --shadow:0 10px 24px rgba(60,45,20,.16), 0 2px 6px rgba(60,45,20,.12);
+    --note-ink:#2a2118;
+  }
+  html[data-theme="dark"]{
+    --bg:#171410; --paper:#262019; --ink:#f3ead6; --muted:#b6a98f;
+    --tape:rgba(233,199,135,.45);
+    --shadow:0 10px 24px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Caveat",cursive;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:hidden;
+    transition:background .35s ease, color .35s ease;
+  }
+  ::selection{background:var(--orange); color:#fff}
+  .mono{font-family:"Space Mono",monospace; text-transform:uppercase; letter-spacing:.14em}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    padding:26px 0 0;
+  }
+  .badge{
+    font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    background:var(--paper); color:var(--ink); border:2px solid var(--ink);
+    padding:9px 16px; box-shadow:4px 4px 0 var(--ink);
+  }
+  .top-right{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+  .clock{font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+  .clock .dot{color:var(--orange)}
+  .toggle{
+    font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    background:var(--paper); color:var(--ink); border:2px solid var(--ink); cursor:pointer;
+    padding:10px 16px; min-height:40px; box-shadow:4px 4px 0 var(--ink);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .toggle:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink)}
+  .toggle:active{transform:translate(4px,4px); box-shadow:0 0 0 var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; text-align:center; padding:9vh 0 12vh; min-height:88vh}
+  .spark{color:var(--orange); font-size:34px; line-height:1; display:block; margin-bottom:2px}
+  h1{
+    font-family:"Playfair Display",serif; font-weight:900; margin:0;
+    font-size:clamp(76px,17vw,196px); line-height:.95; letter-spacing:-.015em;
+  }
+  .squiggle{display:block; margin:2px auto 0; width:min(640px,86vw); height:18px}
+  .tagline{font-size:clamp(26px,3.4vw,36px); font-weight:600; color:var(--muted); max-width:620px; margin:26px auto 0; line-height:1.25}
+  html[data-theme="dark"] .tagline{color:var(--muted)}
+  .cats{
+    font-family:"Playfair Display",serif; font-style:italic; font-weight:700;
+    font-size:clamp(19px,2.6vw,26px); margin-top:30px;
+  }
+  .cats .star{color:var(--orange); font-style:normal; padding:0 8px}
+  .cats .hl{background:linear-gradient(transparent 58%, var(--peach) 58%, var(--peach) 92%, transparent 92%); padding:0 3px}
+  html[data-theme="dark"] .cats .hl{color:#181410}
+
+  .polaroid{
+    position:absolute; left:0; top:6vh; width:228px; background:#fdf8ec; color:#2a2118;
+    padding:12px 12px 8px; transform:rotate(-6deg); box-shadow:var(--shadow); z-index:3;
+    cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none;
+  }
+  .polaroid .scene{display:block; width:100%; height:auto}
+  .polaroid figcaption{font-size:24px; font-weight:600; text-align:center; padding:6px 0 4px}
+  .tape{position:relative}
+  .tape::before{
+    content:""; position:absolute; top:-14px; left:50%; width:96px; height:26px;
+    background:var(--tape); transform:translateX(-50%) rotate(-3deg);
+    box-shadow:0 1px 3px rgba(60,45,20,.15); z-index:2; pointer-events:none;
+  }
+  .note{
+    position:absolute; z-index:4; color:var(--note-ink); font-weight:600;
+    font-size:25px; line-height:1.15; padding:18px 20px; border-radius:10px;
+    box-shadow:var(--shadow); cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none;
+    max-width:230px;
+  }
+  .note:active,.polaroid:active{cursor:grabbing}
+  .note-pink{background:var(--pink); right:1%; top:9vh; transform:rotate(4deg)}
+  .note-teal{background:var(--teal); left:3%; bottom:13vh; transform:rotate(-3deg)}
+  .note-lav{background:var(--lav); right:4%; bottom:24vh; transform:rotate(-2deg); font-size:23px}
+  .drag-hint{
+    position:absolute; right:2%; bottom:3vh; color:var(--muted);
+    font-size:23px; font-weight:600; transform:rotate(-2deg);
+  }
+  .drag-hint .arrow{color:#8b6fd8; font-size:30px}
+
+  /* ---------- sections ---------- */
+  section{padding:70px 0 30px}
+  .kicker{font-size:26px; font-weight:600; color:var(--muted); margin:0}
+  h2{
+    font-family:"Playfair Display",serif; font-weight:900; margin:0;
+    font-size:clamp(44px,7vw,68px); line-height:1.02; letter-spacing:-.01em;
+  }
+  .head-squiggle{display:block; width:min(340px,70vw); height:14px; margin-top:6px}
+
+  .cards{display:grid; grid-template-columns:1fr 1fr; gap:34px 30px; margin-top:56px}
+  .card{
+    background:var(--paper); border-radius:12px; padding:34px 32px 28px;
+    box-shadow:var(--shadow); position:relative;
+    transition:transform .25s ease;
+  }
+  .card:nth-child(odd){transform:rotate(-1.1deg)}
+  .card:nth-child(even){transform:rotate(.9deg)}
+  .card:hover{transform:rotate(0deg) translateY(-4px)}
+  .card.soon{opacity:.78}
+  .card-head{display:flex; align-items:center; gap:18px}
+  .icon{
+    flex:0 0 auto; width:66px; height:66px; border-radius:16px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Playfair Display",serif; font-weight:900; font-size:32px; color:#fff;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.35), 0 4px 10px rgba(60,45,20,.2);
+  }
+  .icon-penny{background:linear-gradient(145deg,#f2622e,#d63f14)}
+  .icon-chat{background:linear-gradient(145deg,#1d7a72,#0f4f4a)}
+  .icon-scifi{background:linear-gradient(145deg,#3b4a8f,#1d2547)}
+  .icon-arm{background:linear-gradient(145deg,#6d6a5e,#3c3a32)}
+  .card h3{font-family:"Playfair Display",serif; font-weight:900; font-size:30px; margin:0; line-height:1.1}
+  .card .meta{font-family:"Space Mono",monospace; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:6px}
+  .card p{font-size:25px; font-weight:500; line-height:1.3; margin:20px 0 0; color:var(--ink)}
+  .tags{margin-top:18px; display:flex; flex-wrap:wrap; gap:8px}
+  .tag{
+    font-family:"Space Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+    border:1.5px solid var(--muted); color:var(--muted); border-radius:999px; padding:5px 11px;
+  }
+  .demo-link{
+    display:inline-flex; align-items:center; min-height:40px; margin-top:14px;
+    font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--orange); text-decoration:none; font-weight:700;
+  }
+  .demo-link:hover{text-decoration:underline; text-underline-offset:4px}
+
+  /* skills sticky notes */
+  .skills{display:grid; grid-template-columns:repeat(4,1fr); gap:26px; margin-top:56px}
+  .skill{
+    border-radius:10px; padding:26px 24px 22px; color:var(--note-ink);
+    box-shadow:var(--shadow); transition:transform .25s ease;
+  }
+  .skill:nth-child(1){background:var(--yellow); transform:rotate(-1.6deg)}
+  .skill:nth-child(2){background:var(--pink); transform:rotate(1.2deg)}
+  .skill:nth-child(3){background:var(--lav); transform:rotate(-1deg)}
+  .skill:nth-child(4){background:var(--teal); transform:rotate(1.6deg)}
+  .skill:hover{transform:rotate(0deg) translateY(-4px)}
+  .skill h3{font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; margin:0 0 14px}
+  .skill ul{list-style:none; margin:0; padding:0; font-size:24px; font-weight:600; line-height:1.35}
+  .skill li::before{content:"✳ "; color:rgba(42,33,24,.55); font-size:17px}
+
+  /* education */
+  .edu{display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:56px}
+  .edu .card{padding-top:38px}
+  .edu .years{font-family:"Playfair Display",serif; font-weight:900; font-size:40px; line-height:1}
+  .edu h3{margin-top:14px; font-size:27px}
+  .edu p{font-size:24px; margin-top:10px}
+
+  /* facts */
+  .facts{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:56px}
+  .fact{
+    border-radius:10px; padding:30px 28px; color:var(--note-ink);
+    font-size:27px; font-weight:600; line-height:1.3; box-shadow:var(--shadow);
+    display:flex; align-items:center; min-height:150px; transition:transform .25s ease;
+  }
+  .fact:nth-child(1){background:var(--yellow); transform:rotate(-1.4deg)}
+  .fact:nth-child(2){background:var(--pink); transform:rotate(.8deg)}
+  .fact:nth-child(3){background:var(--lav); transform:rotate(-.8deg)}
+  .fact:nth-child(4){background:var(--teal); transform:rotate(1.2deg)}
+  .fact:nth-child(5){background:var(--peach); transform:rotate(-1.2deg)}
+  .fact:nth-child(6){background:var(--paper); color:var(--ink); transform:rotate(.7deg)}
+  .fact:hover{transform:rotate(0deg) translateY(-4px)}
+
+  /* contact */
+  .sayhi p{font-size:30px; font-weight:600; color:var(--muted); margin:34px 0 0; max-width:560px; line-height:1.3}
+  .contact-row{display:flex; flex-wrap:wrap; gap:18px; margin-top:30px}
+  .btn{
+    display:inline-flex; align-items:center; min-height:48px;
+    font-family:"Space Mono",monospace; font-size:13px; letter-spacing:.16em; text-transform:uppercase;
+    background:var(--paper); color:var(--ink); border:2px solid var(--ink);
+    padding:13px 22px; text-decoration:none; box-shadow:4px 4px 0 var(--ink);
+    transition:transform .12s ease, box-shadow .12s ease; word-break:break-all;
+  }
+  .btn:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink)}
+  .btn:active{transform:translate(4px,4px); box-shadow:0 0 0 var(--ink)}
+
+  footer{
+    margin-top:90px; border-top:2px dashed var(--muted); padding:26px 0 44px;
+    font-family:"Space Mono",monospace; font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted);
+  }
+  footer .spark{font-size:14px; display:inline; color:var(--yellow)}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:900px){
+    .skills{grid-template-columns:1fr 1fr}
+    .edu,.facts{grid-template-columns:1fr 1fr}
+    .polaroid{width:180px}
+    .note{font-size:22px; max-width:190px; padding:14px 16px}
+  }
+  @media (max-width:680px){
+    .wrap{padding:0 18px}
+    .hero{min-height:0; padding:34px 0 54px; display:flex; flex-direction:column; align-items:center}
+    .polaroid{position:relative; left:auto; top:auto; order:1; width:168px; margin-bottom:30px}
+    .hero-main{order:2}
+    .note{position:relative; order:3; margin-top:20px}
+    .note-pink,.note-teal,.note-lav{right:auto; left:auto; top:auto; bottom:auto}
+    .notes-row{order:3; display:flex; flex-wrap:wrap; justify-content:center; gap:16px}
+    .notes-row .note{margin-top:0}
+    .drag-hint{display:none}
+    .cards,.edu,.facts{grid-template-columns:1fr}
+    .skills{grid-template-columns:1fr}
+    .card{padding:30px 24px 24px}
+    .card h3{font-size:26px}
+    section{padding:52px 0 20px}
+    .clock{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <span class="badge">Vivek · Personal Site</span>
+    <div class="top-right">
+      <span class="clock"><span class="dot">●</span> India · <span id="clock">--:--:--</span></span>
+      <button class="toggle" id="themeToggle" type="button" aria-pressed="false">Lights off</button>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero" id="hero">
+    <figure class="polaroid tape drag" style="margin:0" aria-label="Illustrated polaroid of a sci-fi hangar scene">
+      <svg class="scene" viewBox="0 0 220 190" role="img" aria-label="A sci-fi hangar at dusk with a spacecraft and rows of troops">
+        <rect width="220" height="190" fill="#1d2547"/>
+        <circle cx="176" cy="38" r="20" fill="#f2622e"/>
+        <circle cx="34" cy="30" r="2.4" fill="#fdf8ec"/><circle cx="70" cy="18" r="1.8" fill="#fdf8ec"/>
+        <circle cx="118" cy="34" r="2" fill="#fdf8ec"/><circle cx="150" cy="70" r="1.6" fill="#fdf8ec"/>
+        <circle cx="24" cy="74" r="1.6" fill="#fdf8ec"/><circle cx="96" cy="58" r="1.5" fill="#fdf8ec"/>
+        <path d="M18 190 L52 96 L168 96 L202 190 Z" fill="#11172e"/>
+        <path d="M52 96 L110 62 L168 96" fill="none" stroke="#8fd0cb" stroke-width="3"/>
+        <ellipse cx="110" cy="118" rx="34" ry="9" fill="#c4b3ec"/>
+        <path d="M88 118 L110 100 L132 118 Z" fill="#fdf8ec"/>
+        <rect x="104" y="124" width="12" height="16" fill="#f5c84c"/>
+        <g fill="#fdf8ec">
+          <circle cx="58" cy="156" r="4"/><rect x="54" y="160" width="8" height="18" rx="3"/>
+          <circle cx="82" cy="156" r="4"/><rect x="78" y="160" width="8" height="18" rx="3"/>
+          <circle cx="138" cy="156" r="4"/><rect x="134" y="160" width="8" height="18" rx="3"/>
+          <circle cx="162" cy="156" r="4"/><rect x="158" y="160" width="8" height="18" rx="3"/>
+        </g>
+        <rect y="180" width="220" height="10" fill="#0b0f20"/>
+      </svg>
+      <figcaption>that's my kind of world</figcaption>
+    </figure>
+
+    <div class="hero-main">
+      <span class="spark" aria-hidden="true">✦</span>
+      <h1>VIVEK</h1>
+      <svg class="squiggle" viewBox="0 0 640 18" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M4 12 C 120 4, 240 16, 360 9 S 560 5, 636 11" fill="none" stroke="#f2622e" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <p class="tagline">I'm Vivek Viroja. I build AI backends and web apps, and sometimes whole game worlds in Unreal Engine.</p>
+      <p class="cats">python &amp; ai <span class="star">✳</span> web apps <span class="star">✳</span> <span class="hl">game dev</span></p>
+    </div>
+
+    <div class="notes-row" id="notesRow">
+      <div class="note note-pink drag">now: designing Armaments Tycoon</div>
+      <div class="note note-teal drag">python · fastapi · ue5</div>
+      <div class="note note-lav drag">drag me →</div>
+    </div>
+    <p class="drag-hint">you can drag these around <span class="arrow">⤴</span></p>
+  </div>
+
+  <!-- ================= PROJECTS ================= -->
+  <section aria-labelledby="made">
+    <p class="kicker">apps &amp; worlds,</p>
+    <h2 id="made">stuff i made</h2>
+    <svg class="head-squiggle" viewBox="0 0 340 14" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M3 9 C 80 3, 170 12, 337 6" fill="none" stroke="#f2622e" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+
+    <div class="cards">
+      <article class="card tape">
+        <div class="card-head">
+          <div class="icon icon-penny" aria-hidden="true">P</div>
+          <div>
+            <h3>Penny</h3>
+            <div class="meta">Expense app · Live</div>
+          </div>
+        </div>
+        <p>a full-stack expense tracker with budgets, recurring expenses and workspace analytics — built and deployed, not just designed.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Firebase</span><span class="tag">Netlify</span></div>
+        <a class="demo-link" href="mailto:vivekviroja3@gmail.com?subject=Penny%20demo">Ask me for the demo →</a>
+      </article>
+
+      <article class="card tape">
+        <div class="card-head">
+          <div class="icon icon-chat" aria-hidden="true">文</div>
+          <div>
+            <h3>Real-time Chat Translation</h3>
+            <div class="meta">2024–2025 · NLP Library</div>
+          </div>
+        </div>
+        <p>a library that translates chat in real time, with a soft spot for language dialects — so people can actually talk across languages.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Real-time</span></div>
+      </article>
+
+      <article class="card tape">
+        <div class="card-head">
+          <div class="icon icon-scifi" aria-hidden="true">✦</div>
+          <div>
+            <h3>Sci-Fi Troop Assembly</h3>
+            <div class="meta">Unreal Engine 5 · Cinematic</div>
+          </div>
+        </div>
+        <p>a large-scale sci-fi hangar in UE5, with Sequencer camera work for the spacecraft arrival and troop formations.</p>
+        <div class="tags"><span class="tag">UE5</span><span class="tag">Environment</span><span class="tag">Sequencer</span></div>
+        <a class="demo-link" href="mailto:vivekviroja3@gmail.com?subject=Sci-Fi%20Troop%20Assembly%20demo">Ask me for the demo →</a>
+      </article>
+
+      <article class="card tape soon">
+        <div class="card-head">
+          <div class="icon icon-arm" aria-hidden="true">A</div>
+          <div>
+            <h3>Armaments Tycoon</h3>
+            <div class="meta">Soon · In progress</div>
+          </div>
+        </div>
+        <p>my big one: a first-person industrial simulator where you run a defense contractor — production, assembly, QC, convoys and tenders.</p>
+        <div class="tags"><span class="tag">UE5</span><span class="tag">Simulator</span><span class="tag">First-person</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section aria-labelledby="tools">
+    <p class="kicker">the toolbox,</p>
+    <h2 id="tools">tools i reach for</h2>
+    <svg class="head-squiggle" viewBox="0 0 340 14" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M3 9 C 80 3, 170 12, 337 6" fill="none" stroke="#e8a13a" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+
+    <div class="skills">
+      <div class="skill">
+        <h3>Backend &amp; AI</h3>
+        <ul>
+          <li>Python</li><li>FastAPI · Django · Flask</li><li>REST APIs</li>
+          <li>ML · NLP · LLM</li><li>AI agents</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3>Frontend</h3>
+        <ul>
+          <li>React</li><li>TypeScript</li><li>Full-stack apps</li><li>Netlify deploys</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3>Game Dev</h3>
+        <ul>
+          <li>Unreal Engine 5</li><li>Environment design</li><li>Cinematic sequencing</li><li>Simulator design</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3>Data &amp; Tools</h3>
+        <ul>
+          <li>SQL · MySQL · MSSQL</li><li>SQLite · Firebase</li>
+          <li>TensorFlow · Keras</li><li>Git · Docker · n8n</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section aria-labelledby="studied">
+    <p class="kicker">on paper,</p>
+    <h2 id="studied">where i studied</h2>
+    <svg class="head-squiggle" viewBox="0 0 340 14" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M3 9 C 80 3, 170 12, 337 6" fill="none" stroke="#1d7a72" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+
+    <div class="edu">
+      <article class="card tape">
+        <div class="years">2023–26</div>
+        <h3>Parul University</h3>
+        <p>B.Tech, Computer Science &amp; Engineering.</p>
+      </article>
+      <article class="card tape">
+        <div class="years">2020–23</div>
+        <h3>Atmiya College</h3>
+        <p>Diploma, Computer Science &amp; Engineering (GTU).</p>
+      </article>
+      <article class="card tape">
+        <div class="years">GCP</div>
+        <h3>Google Cloud</h3>
+        <p>certified in Machine Learning APIs, and preparing data for ML APIs.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= FACTS ================= -->
+  <section aria-labelledby="facts">
+    <p class="kicker">also,</p>
+    <h2 id="facts">a few facts</h2>
+    <svg class="head-squiggle" viewBox="0 0 340 14" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M3 9 C 80 3, 170 12, 337 6" fill="none" stroke="#8b6fd8" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+
+    <div class="facts">
+      <div class="fact">Computer science, twice over — diploma first, then the B.Tech.</div>
+      <div class="fact">My projects jump from expense tracking to sci-fi hangars.</div>
+      <div class="fact">NLP translation, AI agents and game cinematics — same toolbox.</div>
+      <div class="fact">FastAPI on the back, React on the front, UE5 for the worlds.</div>
+      <div class="fact">Armaments Tycoon is the big simulator I'm designing now.</div>
+      <div class="fact">Based in India, building for the web — and for players.</div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="sayhi" aria-labelledby="sayhi">
+    <p class="kicker">if you want,</p>
+    <h2 id="sayhi">say hi</h2>
+    <svg class="head-squiggle" viewBox="0 0 340 14" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M3 9 C 80 3, 170 12, 337 6" fill="none" stroke="#e56b8c" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <p>Want to talk AI, Python or game dev? Email me to say hi. I do reply.</p>
+    <div class="contact-row">
+      <a class="btn" href="mailto:vivekviroja3@gmail.com">vivekviroja3@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/vivekviroja" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="spark">✦</span> Made by Vivek · itsvivek.is-a.dev
+  </footer>
+</div>
+
+<script>
+(function(){
+  /* ---- theme: start from system preference, toggle flips it ---- */
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  function setTheme(dark){
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    toggle.textContent = dark ? 'Lights on' : 'Lights off';
+    toggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  setTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  toggle.addEventListener('click', function(){
+    setTheme(root.getAttribute('data-theme') !== 'dark');
+  });
+
+  /* ---- live India clock ---- */
+  var clock = document.getElementById('clock');
+  function tick(){
+    try{
+      clock.textContent = new Intl.DateTimeFormat('en-GB',{
+        hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false,
+        timeZone:'Asia/Kolkata'
+      }).format(new Date());
+    }catch(e){ clock.textContent = ''; }
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---- draggable polaroid + sticky notes ---- */
+  var zTop = 10;
+  document.querySelectorAll('.drag').forEach(function(el){
+    var startX=0, startY=0, baseX=0, baseY=0, dragging=false;
+    el.addEventListener('pointerdown', function(e){
+      dragging = true;
+      el.setPointerCapture(e.pointerId);
+      el.style.zIndex = ++zTop;
+      startX = e.clientX; startY = e.clientY;
+      baseX = parseFloat(el.dataset.dx || '0');
+      baseY = parseFloat(el.dataset.dy || '0');
+      e.preventDefault();
+    });
+    el.addEventListener('pointermove', function(e){
+      if(!dragging) return;
+      var dx = baseX + (e.clientX - startX);
+      var dy = baseY + (e.clientY - startY);
+      el.dataset.dx = dx; el.dataset.dy = dy;
+      el.style.translate = dx + 'px ' + dy + 'px';
+    });
+    function end(){ dragging = false; }
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  });
+})();
+</script>
+</body>
+</html>
