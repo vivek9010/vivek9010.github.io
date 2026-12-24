@@ -3,506 +3,1080 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<meta name="description" content="Vivek Viroja — Python & AI developer and Unreal Engine 5 game developer. Projects, skills and contact." />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="VIVEK LTD — a fictional IPO-style portfolio for Vivek Viroja, AI / Backend / Game developer. Invest means hire." />
 <link rel="icon" href="data:," />
-<title>Vivek Viroja · itsvivek.is-a.dev</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Caveat:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<title>VIVEK LTD — IPO Portfolio · Vivek Viroja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f0e7d2; --paper:#fdf8ec; --ink:#181410; --muted:#6f6450;
-    --orange:#f2622e; --pink:#f5a7bc; --teal:#8fd0cb; --lav:#c4b3ec;
-    --yellow:#f5c84c; --peach:#f6a97c; --tape:rgba(233,199,135,.8);
-    --shadow:0 10px 24px rgba(60,45,20,.16), 0 2px 6px rgba(60,45,20,.12);
-    --note-ink:#2a2118;
-  }
-  html[data-theme="dark"]{
-    --bg:#171410; --paper:#262019; --ink:#f3ead6; --muted:#b6a98f;
-    --tape:rgba(233,199,135,.45);
-    --shadow:0 10px 24px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.4);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Caveat",cursive;
-    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
-    overflow-x:hidden;
-    transition:background .35s ease, color .35s ease;
-  }
-  ::selection{background:var(--orange); color:#fff}
-  .mono{font-family:"Space Mono",monospace; text-transform:uppercase; letter-spacing:.14em}
-  .wrap{max-width:1080px; margin:0 auto; padding:0 24px}
+:root{
+  --bg:#06090d; --bg2:#0a0f16; --panel:#0d141e; --panel2:#101a28;
+  --line:#1d2a3d; --line2:#2a3d57;
+  --ink:#eef4fb; --muted:#9db0c6; --faint:#677d97;
+  --green:#22e58a; --green-dim:#0d3d28; --red:#ff5d6c; --amber:#ffb224;
+  --cyan:#38c8ff; --violet:#9d7bff; --pink:#ff7ab6;
+  --radius:16px;
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1100px 520px at 85% -120px,rgba(34,229,138,.10),transparent 60%),
+    radial-gradient(900px 500px at -10% 30%,rgba(56,200,255,.07),transparent 60%),
+    var(--bg);
+  color:var(--ink);font-family:var(--font);line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+::selection{background:var(--green);color:#04140b}
+a{color:var(--cyan)}
+button{font-family:inherit;cursor:pointer;min-height:40px}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+.skip{position:absolute;left:-999px;top:0;background:var(--green);color:#04140b;padding:10px 16px;z-index:99;font-weight:700}
+.skip:focus{left:12px;top:12px}
 
-  /* ---------- top bar ---------- */
-  .topbar{
-    display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
-    padding:26px 0 0;
-  }
-  .badge{
-    font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase;
-    background:var(--paper); color:var(--ink); border:2px solid var(--ink);
-    padding:9px 16px; box-shadow:4px 4px 0 var(--ink);
-  }
-  .top-right{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
-  .clock{font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
-  .clock .dot{color:var(--orange)}
-  .toggle{
-    font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase;
-    background:var(--paper); color:var(--ink); border:2px solid var(--ink); cursor:pointer;
-    padding:10px 16px; min-height:40px; box-shadow:4px 4px 0 var(--ink);
-    transition:transform .12s ease, box-shadow .12s ease;
-  }
-  .toggle:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink)}
-  .toggle:active{transform:translate(4px,4px); box-shadow:0 0 0 var(--ink)}
+/* ---------- ticker tape ---------- */
+.ticker{background:#04070a;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;gap:0;padding:8px 0;animation:tape 38s linear infinite;will-change:transform}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick{display:inline-flex;gap:8px;align-items:baseline;padding:0 22px;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);border-right:1px solid var(--line)}
+.tick b{color:var(--ink);font-weight:600}
+.up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--amber)}
 
-  /* ---------- hero ---------- */
-  .hero{position:relative; text-align:center; padding:9vh 0 12vh; min-height:88vh}
-  .spark{color:var(--orange); font-size:34px; line-height:1; display:block; margin-bottom:2px}
-  h1{
-    font-family:"Playfair Display",serif; font-weight:900; margin:0;
-    font-size:clamp(76px,17vw,196px); line-height:.95; letter-spacing:-.015em;
-  }
-  .squiggle{display:block; margin:2px auto 0; width:min(640px,86vw); height:18px}
-  .tagline{font-size:clamp(26px,3.4vw,36px); font-weight:600; color:var(--muted); max-width:620px; margin:26px auto 0; line-height:1.25}
-  html[data-theme="dark"] .tagline{color:var(--muted)}
-  .cats{
-    font-family:"Playfair Display",serif; font-style:italic; font-weight:700;
-    font-size:clamp(19px,2.6vw,26px); margin-top:30px;
-  }
-  .cats .star{color:var(--orange); font-style:normal; padding:0 8px}
-  .cats .hl{background:linear-gradient(transparent 58%, var(--peach) 58%, var(--peach) 92%, transparent 92%); padding:0 3px}
-  html[data-theme="dark"] .cats .hl{color:#181410}
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(6,9,13,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;color:var(--ink)}
+.brand-mark{width:40px;height:40px;border-radius:10px;background:linear-gradient(145deg,#123524,#0a1a12);border:1px solid #1f5c3d;display:grid;place-items:center;font-family:var(--mono);font-weight:700;color:var(--green);font-size:15px}
+.brand>span.brand-mark{display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;color:var(--green)}
+.brand strong{display:block;color:var(--ink);font-size:17px;letter-spacing:.06em;line-height:1.1}
+.brand span{display:block;font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.08em}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 0 0 rgba(34,229,138,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,229,138,0)}100%{box-shadow:0 0 0 0 rgba(34,229,138,0)}}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:8px}
+.navlinks a:hover{color:var(--ink);background:var(--panel2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:11px;border:1px solid var(--line2);
+  background:var(--panel2);color:var(--ink);font-weight:700;font-size:15px;padding:12px 20px;text-decoration:none;transition:transform .15s,border-color .15s,background .15s}
+.btn:hover{border-color:var(--green);transform:translateY(-1px)}
+.btn-primary{background:var(--green);border-color:var(--green);color:#04140b}
+.btn-primary:hover{background:#4bf0a2}
+.btn-amber{background:var(--amber);border-color:var(--amber);color:#1d1200}
+.btn-amber:hover{background:#ffc44d;border-color:var(--amber)}
+.btn-sm{padding:9px 15px;font-size:14px;border-radius:9px}
 
-  .polaroid{
-    position:absolute; left:0; top:6vh; width:228px; background:#fdf8ec; color:#2a2118;
-    padding:12px 12px 8px; transform:rotate(-6deg); box-shadow:var(--shadow); z-index:3;
-    cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none;
-  }
-  .polaroid .scene{display:block; width:100%; height:auto}
-  .polaroid figcaption{font-size:24px; font-weight:600; text-align:center; padding:6px 0 4px}
-  .tape{position:relative}
-  .tape::before{
-    content:""; position:absolute; top:-14px; left:50%; width:96px; height:26px;
-    background:var(--tape); transform:translateX(-50%) rotate(-3deg);
-    box-shadow:0 1px 3px rgba(60,45,20,.15); z-index:2; pointer-events:none;
-  }
-  .note{
-    position:absolute; z-index:4; color:var(--note-ink); font-weight:600;
-    font-size:25px; line-height:1.15; padding:18px 20px; border-radius:10px;
-    box-shadow:var(--shadow); cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none;
-    max-width:230px;
-  }
-  .note:active,.polaroid:active{cursor:grabbing}
-  .note-pink{background:var(--pink); right:1%; top:9vh; transform:rotate(4deg)}
-  .note-teal{background:var(--teal); left:3%; bottom:13vh; transform:rotate(-3deg)}
-  .note-lav{background:var(--lav); right:4%; bottom:24vh; transform:rotate(-2deg); font-size:23px}
-  .drag-hint{
-    position:absolute; right:2%; bottom:3vh; color:var(--muted);
-    font-size:23px; font-weight:600; transform:rotate(-2deg);
-  }
-  .drag-hint .arrow{color:#8b6fd8; font-size:30px}
+/* ---------- hero ---------- */
+.hero{padding:52px 0 8px}
+.hero-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:34px;align-items:start}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;color:var(--green);text-transform:uppercase;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(52px,9vw,104px);line-height:.94;margin:14px 0 6px;font-weight:900;letter-spacing:-.015em}
+h1 .ltd{color:transparent;-webkit-text-stroke:2px var(--green)}
+.hero-sub{font-size:clamp(19px,2.6vw,25px);font-weight:600;line-height:1.35;margin:10px 0 14px;max-width:34ch}
+.hero-sub em{color:var(--green);font-style:normal}
+.hero-copy{color:var(--muted);font-size:16.5px;max-width:58ch;margin:0 0 26px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.price-row{display:flex;gap:34px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.stat small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--faint);text-transform:uppercase;margin-bottom:3px}
+.stat .val{font-family:var(--mono);font-size:26px;font-weight:700;line-height:1.1}
+.stat .val .unit{font-size:14px;color:var(--muted)}
+.stat .chg{font-family:var(--mono);font-size:13px}
+.flash-up{color:var(--green)!important}.flash-down{color:var(--red)!important}
 
-  /* ---------- sections ---------- */
-  section{padding:70px 0 30px}
-  .kicker{font-size:26px; font-weight:600; color:var(--muted); margin:0}
-  h2{
-    font-family:"Playfair Display",serif; font-weight:900; margin:0;
-    font-size:clamp(44px,7vw,68px); line-height:1.02; letter-spacing:-.01em;
-  }
-  .head-squiggle{display:block; width:min(340px,70vw); height:14px; margin-top:6px}
+/* issue card */
+.issue{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:var(--radius);overflow:hidden}
+.issue-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px dashed var(--line2);background:rgba(34,229,138,.05)}
+.issue-head h2{font-size:15px;margin:0;letter-spacing:.1em;text-transform:uppercase}
+.badge{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px;border:1px solid}
+.badge-open{color:var(--green);border-color:#1f5c3d;background:var(--green-dim)}
+.badge-amber{color:var(--amber);border-color:#5c4510;background:#2b1f05}
+.badge-cyan{color:var(--cyan);border-color:#14455c;background:#07202e}
+.badge-violet{color:var(--violet);border-color:#3a2a63;background:#180f33}
+.issue-rows{padding:8px 20px 14px}
+.irow{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.irow:last-child{border-bottom:0}
+.irow dt{color:var(--faint);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px;flex:none}
+.irow dd{margin:0;text-align:right;font-weight:600}
+.countdown{padding:16px 20px 20px;border-top:1px dashed var(--line2)}
+.countdown small{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--faint);text-transform:uppercase;display:block;margin-bottom:10px}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cd-cell{background:#070c12;border:1px solid var(--line);border-radius:10px;text-align:center;padding:10px 2px 8px}
+.cd-cell b{display:block;font-family:var(--mono);font-size:24px;line-height:1}
+.cd-cell span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.cd-note{font-size:12.5px;color:var(--faint);margin:10px 0 0}
 
-  .cards{display:grid; grid-template-columns:1fr 1fr; gap:34px 30px; margin-top:56px}
-  .card{
-    background:var(--paper); border-radius:12px; padding:34px 32px 28px;
-    box-shadow:var(--shadow); position:relative;
-    transition:transform .25s ease;
-  }
-  .card:nth-child(odd){transform:rotate(-1.1deg)}
-  .card:nth-child(even){transform:rotate(.9deg)}
-  .card:hover{transform:rotate(0deg) translateY(-4px)}
-  .card.soon{opacity:.78}
-  .card-head{display:flex; align-items:center; gap:18px}
-  .icon{
-    flex:0 0 auto; width:66px; height:66px; border-radius:16px;
-    display:flex; align-items:center; justify-content:center;
-    font-family:"Playfair Display",serif; font-weight:900; font-size:32px; color:#fff;
-    box-shadow:inset 0 0 0 2px rgba(255,255,255,.35), 0 4px 10px rgba(60,45,20,.2);
-  }
-  .icon-penny{background:linear-gradient(145deg,#f2622e,#d63f14)}
-  .icon-chat{background:linear-gradient(145deg,#1d7a72,#0f4f4a)}
-  .icon-scifi{background:linear-gradient(145deg,#3b4a8f,#1d2547)}
-  .icon-arm{background:linear-gradient(145deg,#6d6a5e,#3c3a32)}
-  .card h3{font-family:"Playfair Display",serif; font-weight:900; font-size:30px; margin:0; line-height:1.1}
-  .card .meta{font-family:"Space Mono",monospace; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:6px}
-  .card p{font-size:25px; font-weight:500; line-height:1.3; margin:20px 0 0; color:var(--ink)}
-  .tags{margin-top:18px; display:flex; flex-wrap:wrap; gap:8px}
-  .tag{
-    font-family:"Space Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
-    border:1.5px solid var(--muted); color:var(--muted); border-radius:999px; padding:5px 11px;
-  }
-  .demo-link{
-    display:inline-flex; align-items:center; min-height:40px; margin-top:14px;
-    font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.16em; text-transform:uppercase;
-    color:var(--orange); text-decoration:none; font-weight:700;
-  }
-  .demo-link:hover{text-decoration:underline; text-underline-offset:4px}
+/* disclaimer */
+.disclaimer{margin:34px 0 0;border:1px solid #5c4510;background:linear-gradient(90deg,rgba(255,178,36,.09),rgba(255,178,36,.03));
+  border-radius:var(--radius);padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.disclaimer .ico{font-size:20px;line-height:1.2}
+.disclaimer p{margin:0;font-size:14.5px;color:#f3d9a4}
+.disclaimer strong{color:var(--amber)}
 
-  /* skills sticky notes */
-  .skills{display:grid; grid-template-columns:repeat(4,1fr); gap:26px; margin-top:56px}
-  .skill{
-    border-radius:10px; padding:26px 24px 22px; color:var(--note-ink);
-    box-shadow:var(--shadow); transition:transform .25s ease;
-  }
-  .skill:nth-child(1){background:var(--yellow); transform:rotate(-1.6deg)}
-  .skill:nth-child(2){background:var(--pink); transform:rotate(1.2deg)}
-  .skill:nth-child(3){background:var(--lav); transform:rotate(-1deg)}
-  .skill:nth-child(4){background:var(--teal); transform:rotate(1.6deg)}
-  .skill:hover{transform:rotate(0deg) translateY(-4px)}
-  .skill h3{font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; margin:0 0 14px}
-  .skill ul{list-style:none; margin:0; padding:0; font-size:24px; font-weight:600; line-height:1.35}
-  .skill li::before{content:"✳ "; color:rgba(42,33,24,.55); font-size:17px}
+/* ---------- sections ---------- */
+section.block{padding:58px 0 6px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.sec-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin:0 0 6px}
+.sec-head h2{font-size:clamp(28px,4.4vw,40px);margin:0;line-height:1.08;font-weight:800;letter-spacing:-.01em}
+.sec-head .lede{color:var(--muted);max-width:52ch;margin:8px 0 0;font-size:15.5px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.panel-pad{padding:22px}
 
-  /* education */
-  .edu{display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:56px}
-  .edu .card{padding-top:38px}
-  .edu .years{font-family:"Playfair Display",serif; font-weight:900; font-size:40px; line-height:1}
-  .edu h3{margin-top:14px; font-size:27px}
-  .edu p{font-size:24px; margin-top:10px}
+/* chart */
+.range-btns{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:5px}
+.range-btns button{border:0;background:transparent;color:var(--muted);font-family:var(--mono);font-weight:700;font-size:13.5px;padding:8px 18px;border-radius:8px;min-height:38px}
+.range-btns button[aria-pressed="true"]{background:var(--green);color:#04140b}
+.chart-wrap{position:relative;padding:20px 14px 8px}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-tip{position:absolute;pointer-events:none;background:#0b1622;border:1px solid var(--line2);border-radius:10px;
+  padding:10px 13px;font-size:13px;max-width:250px;opacity:0;transition:opacity .15s;transform:translate(-50%,calc(-100% - 14px));z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.chart-tip.show{opacity:1}
+.chart-tip b{font-family:var(--mono);color:var(--green)}
+.chart-tip span{display:block;color:var(--muted);margin-top:2px;line-height:1.4}
+.pt{cursor:pointer}
+.pt circle.core{fill:var(--bg);stroke:var(--green);stroke-width:2.5}
+.pt:hover circle.core,.pt:focus circle.core,.pt.active circle.core{fill:var(--green)}
+.pt:focus{outline:none}
+.chart-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:6px 22px 18px;color:var(--faint);font-size:12.5px;font-family:var(--mono)}
+.milestone-chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 22px 20px}
+.chip{border:1px solid var(--line2);background:var(--panel2);color:var(--muted);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;min-height:38px}
+.chip:hover,.chip.active{color:#04140b;background:var(--green);border-color:var(--green)}
 
-  /* facts */
-  .facts{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:56px}
-  .fact{
-    border-radius:10px; padding:30px 28px; color:var(--note-ink);
-    font-size:27px; font-weight:600; line-height:1.3; box-shadow:var(--shadow);
-    display:flex; align-items:center; min-height:150px; transition:transform .25s ease;
-  }
-  .fact:nth-child(1){background:var(--yellow); transform:rotate(-1.4deg)}
-  .fact:nth-child(2){background:var(--pink); transform:rotate(.8deg)}
-  .fact:nth-child(3){background:var(--lav); transform:rotate(-.8deg)}
-  .fact:nth-child(4){background:var(--teal); transform:rotate(1.2deg)}
-  .fact:nth-child(5){background:var(--peach); transform:rotate(-1.2deg)}
-  .fact:nth-child(6){background:var(--paper); color:var(--ink); transform:rotate(.7deg)}
-  .fact:hover{transform:rotate(0deg) translateY(-4px)}
+/* allocation + analyst */
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}
+.alloc-flex{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.donut-box{position:relative;width:210px;height:210px;flex:none;margin:0 auto}
+.donut-box svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut-seg{fill:none;stroke-width:30;cursor:pointer;transition:opacity .2s,stroke-width .2s}
+.donut-seg.dim{opacity:.22}
+.donut-seg.active{stroke-width:36}
+.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 34px}
+.donut-center b{font-family:var(--mono);font-size:30px;line-height:1}
+.donut-center span{font-size:12px;color:var(--muted);font-weight:600;margin-top:4px;line-height:1.3}
+.alloc-list{flex:1;min-width:230px;display:grid;gap:9px}
+.alloc-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);
+  border-radius:12px;padding:13px 16px;color:var(--ink);font-size:15px}
+.alloc-btn:hover{border-color:var(--line2)}
+.alloc-btn.active{border-color:currentColor}
+.alloc-btn .sw{width:13px;height:13px;border-radius:4px;flex:none}
+.alloc-btn .nm{font-weight:700;margin-right:auto}
+.alloc-btn .pc{font-family:var(--mono);font-weight:700}
+.alloc-detail{margin-top:16px;border-top:1px dashed var(--line2);padding-top:14px;color:var(--muted);font-size:14.5px;min-height:66px}
+.alloc-detail b{color:var(--ink)}
+.alloc-detail .tags{margin-top:8px}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:4px 11px}
+.rating-row{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+.rating-row:last-of-type{border-bottom:0}
+.rating-row .who{margin-right:auto}
+.rating-row .who b{display:block;font-size:15.5px}
+.rating-row .who span{font-size:13px;color:var(--faint)}
+.verdict{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;padding:6px 11px;border-radius:8px;white-space:nowrap}
+.v-strong{background:var(--green);color:#04140b}
+.v-buy{background:var(--green-dim);color:var(--green);border:1px solid #1f5c3d}
+.v-acc{background:#2b1f05;color:var(--amber);border:1px solid #5c4510}
+.panel-note{font-size:12.5px;color:var(--faint);margin:14px 0 0}
 
-  /* contact */
-  .sayhi p{font-size:30px; font-weight:600; color:var(--muted); margin:34px 0 0; max-width:560px; line-height:1.3}
-  .contact-row{display:flex; flex-wrap:wrap; gap:18px; margin-top:30px}
-  .btn{
-    display:inline-flex; align-items:center; min-height:48px;
-    font-family:"Space Mono",monospace; font-size:13px; letter-spacing:.16em; text-transform:uppercase;
-    background:var(--paper); color:var(--ink); border:2px solid var(--ink);
-    padding:13px 22px; text-decoration:none; box-shadow:4px 4px 0 var(--ink);
-    transition:transform .12s ease, box-shadow .12s ease; word-break:break-all;
-  }
-  .btn:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink)}
-  .btn:active{transform:translate(4px,4px); box-shadow:0 0 0 var(--ink)}
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{border:1px solid var(--line2);background:var(--panel);color:var(--muted);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px}
+.filter-btn[aria-pressed="true"]{background:var(--ink);color:#0a0f16;border-color:var(--ink)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.proj{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+.proj[hidden]{display:none}
+.proj-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:6px}
+.proj .q{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.proj h3{font-size:23px;margin:2px 0 8px;line-height:1.2}
+.proj .headline{color:var(--muted);font-size:15px;margin:0 0 16px}
+.proj .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.metric{background:#070c12;border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+.metric small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.11em;color:var(--faint);text-transform:uppercase;margin-bottom:3px}
+.metric b{font-size:14px;line-height:1.3;display:block}
+.proj .tags{margin-bottom:18px}
+.proj-detail{border-top:1px dashed var(--line2);padding-top:15px;color:var(--muted);font-size:14.5px;display:none}
+.proj-detail.open{display:block}
+.proj-detail p{margin:0 0 10px}
+.proj-detail b{color:var(--ink)}
+.proj-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.expand-btn{background:transparent;border:1px solid var(--line2);color:var(--ink);border-radius:9px;padding:10px 16px;font-weight:700;font-size:14px}
+.expand-btn:hover{border-color:var(--green);color:var(--green)}
+.proj .ticker-sym{font-family:var(--mono);font-size:12.5px;color:var(--faint)}
 
-  footer{
-    margin-top:90px; border-top:2px dashed var(--muted); padding:26px 0 44px;
-    font-family:"Space Mono",monospace; font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted);
-  }
-  footer .spark{font-size:14px; display:inline; color:var(--yellow)}
+/* compliance + risk */
+.filing{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
+.filing:last-child{border-bottom:0}
+.filing .when{font-family:var(--mono);font-size:13px;color:var(--cyan);font-weight:600}
+.filing h3{margin:0 0 3px;font-size:17px}
+.filing p{margin:0;color:var(--muted);font-size:14px}
+.risk{padding:16px 0;border-bottom:1px solid var(--line)}
+.risk:last-child{border-bottom:0}
+.risk h3{margin:0 0 5px;font-size:16px;display:flex;gap:10px;align-items:baseline}
+.risk h3 .rn{font-family:var(--mono);color:var(--amber);font-size:13px}
+.risk p{margin:0;color:var(--muted);font-size:14.5px}
+.risk p b{color:var(--green);font-weight:600}
 
-  /* ---------- mobile ---------- */
-  @media (max-width:900px){
-    .skills{grid-template-columns:1fr 1fr}
-    .edu,.facts{grid-template-columns:1fr 1fr}
-    .polaroid{width:180px}
-    .note{font-size:22px; max-width:190px; padding:14px 16px}
-  }
-  @media (max-width:680px){
-    .wrap{padding:0 18px}
-    .hero{min-height:0; padding:34px 0 54px; display:flex; flex-direction:column; align-items:center}
-    .polaroid{position:relative; left:auto; top:auto; order:1; width:168px; margin-bottom:30px}
-    .hero-main{order:2}
-    .note{position:relative; order:3; margin-top:20px}
-    .note-pink,.note-teal,.note-lav{right:auto; left:auto; top:auto; bottom:auto}
-    .notes-row{order:3; display:flex; flex-wrap:wrap; justify-content:center; gap:16px}
-    .notes-row .note{margin-top:0}
-    .drag-hint{display:none}
-    .cards,.edu,.facts{grid-template-columns:1fr}
-    .skills{grid-template-columns:1fr}
-    .card{padding:30px 24px 24px}
-    .card h3{font-size:26px}
-    section{padding:52px 0 20px}
-    .clock{display:none}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *{transition:none !important}
-  }
+/* faq + subscribe */
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;font-weight:700;font-size:16px;padding:17px 4px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--green);font-size:22px;line-height:1;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq .ans{color:var(--muted);font-size:14.5px;padding:0 4px 18px;margin:0;max-width:62ch}
+form.subscribe{display:grid;gap:14px}
+.field label{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;background:#070c12;border:1px solid var(--line2);border-radius:11px;color:var(--ink);
+  font-family:var(--font);font-size:15.5px;padding:13px 15px;min-height:48px}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.form-note{font-size:13px;color:var(--faint);margin:0}
+.form-msg{font-size:14px;font-weight:600;color:var(--amber);margin:0;display:none}
+
+/* final CTA */
+.final{margin:64px 0 0;border:1px solid #1f5c3d;border-radius:22px;overflow:hidden;
+  background:radial-gradient(700px 320px at 50% -80px,rgba(34,229,138,.22),transparent 65%),linear-gradient(170deg,#0c1a13,#081009);
+  text-align:center;padding:56px 24px 50px}
+.final .bell{font-size:40px;line-height:1}
+.final h2{font-size:clamp(32px,6vw,54px);margin:14px 0 10px;line-height:1.05;font-weight:900}
+.final h2 em{color:var(--green);font-style:normal}
+.final p{color:var(--muted);max-width:56ch;margin:0 auto 28px;font-size:16.5px}
+.final-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{padding:40px 0 54px;color:var(--faint);font-size:13px}
+footer .foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+footer a{color:var(--muted);text-decoration:none;padding:6px 0;display:inline-block}
+footer a:hover{color:var(--green)}
+
+/* ---------- recruiter mode ---------- */
+#recruiterView{background:#f7f8fa;color:#141a22;min-height:100vh}
+.rec-bar{position:sticky;top:0;background:#141a22;color:#fff;z-index:50}
+.rec-bar-in{display:flex;align-items:center;gap:14px;padding:13px 0;flex-wrap:wrap}
+.rec-bar strong{margin-right:auto;font-size:15px;letter-spacing:.02em}
+.rec-wrap{max-width:820px;margin:0 auto;padding:44px 20px 80px}
+.rec-wrap h1{font-size:42px;margin:0 0 4px;letter-spacing:-.01em;color:#141a22}
+.rec-wrap h1 .ltd{color:#0b7a44;-webkit-text-stroke:0}
+.rec-role{font-size:19px;font-weight:600;color:#33404f;margin:0 0 6px}
+.rec-contact{font-family:var(--mono);font-size:13.5px;color:#5a6a7c;margin:0 0 8px;overflow-wrap:anywhere}
+.rec-contact a{color:#0b5cad}
+.rec-wrap h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#0b7a44;border-bottom:2px solid #141a22;padding-bottom:7px;margin:36px 0 16px}
+.rec-wrap p,.rec-wrap li{font-size:15.5px;color:#2b3644}
+.rec-wrap ul{padding-left:20px;margin:6px 0}
+.rec-item{margin-bottom:20px}
+.rec-item h3{margin:0;font-size:17.5px}
+.rec-item .meta{font-family:var(--mono);font-size:12.5px;color:#5a6a7c;margin:2px 0 6px}
+.rec-item p{margin:0}
+.rec-skills{display:flex;gap:8px;flex-wrap:wrap}
+.rec-skills span{border:1px solid #c6d0dc;background:#fff;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600}
+[hidden]{display:none!important}
+
+@media (max-width:920px){
+  .hero-grid,.two-col{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .navlinks{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding-top:34px}
+  .price-row{gap:22px}
+  .filing{grid-template-columns:1fr;gap:5px}
+  .filing .badge{justify-self:start}
+  .proj .metrics{grid-template-columns:1fr 1fr 1fr;gap:7px}
+  .metric{padding:9px}
+  .metric b{font-size:12.5px}
+  .cd-cell b{font-size:19px}
+  .chart-tip{max-width:190px;font-size:12px}
+  .btn{width:auto}
+  .hero-ctas .btn,.final-ctas .btn{flex:1 1 100%}
+  .rec-wrap h1{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ticker-track{animation:none}
+  .live-dot{animation:none}
+  *{transition:none!important}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header class="topbar">
-    <span class="badge">Vivek · Personal Site</span>
-    <div class="top-right">
-      <span class="clock"><span class="dot">●</span> India · <span id="clock">--:--:--</span></span>
-      <button class="toggle" id="themeToggle" type="button" aria-pressed="false">Lights off</button>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="VIVEK LTD home">
+      <span class="brand-mark">V↑</span>
+      <span><strong>VIVEK LTD</strong><span>NSE: VIVEK · FICTIONAL LISTING</span></span>
+    </a>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#chart">Growth</a><a href="#projects">Results</a><a href="#allocation">Assets</a>
+      <a href="#compliance">Filings</a><a href="#faq">FAQ</a>
+    </nav>
+    <button class="btn btn-amber btn-sm" type="button" data-recruiter>Recruiter Mode · 30 sec</button>
+  </div>
+</header>
+
+<main id="main">
+<div id="ipoView">
+  <!-- HERO -->
+  <div class="wrap hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> IPO open · Subscription live · <span id="istClock">--:--:-- IST</span></p>
+        <h1>VIVEK <span class="ltd">LTD</span></h1>
+        <p class="hero-sub">One developer. Three sectors. <em>Now open for hiring.</em></p>
+        <p class="hero-copy">Vivek Viroja is going public — as a portfolio. AI systems, backend APIs and Unreal Engine worlds, packaged like an IPO prospectus: growth chart, quarterly results, asset allocation, risk factors and all. Read the prospectus, check the numbers (the playful ones), then place your order.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#subscribe">Invest = Hire Vivek →</a>
+          <a class="btn" href="#projects">Read the results</a>
+          <button class="btn" type="button" data-recruiter>Plain resume instead</button>
+        </div>
+        <div class="price-row" aria-label="Fictional market snapshot">
+          <div class="stat">
+            <small>Skill index* · fictional</small>
+            <div class="val" id="indexVal">248.6</div>
+            <div class="chg up" id="indexChg">▲ 26.8% since 2025</div>
+          </div>
+          <div class="stat">
+            <small>Sectors</small>
+            <div class="val">3 <span class="unit">AI · Backend · Games</span></div>
+            <div class="chg" style="color:var(--muted)">diversified by design</div>
+          </div>
+          <div class="stat">
+            <small>Products in portfolio</small>
+            <div class="val">4</div>
+            <div class="chg" style="color:var(--muted)">3 built · 1 in development</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="issue" aria-label="Issue details">
+        <div class="issue-head">
+          <h2>Issue details</h2>
+          <span class="badge badge-open">● SUBSCRIPTION OPEN</span>
+        </div>
+        <dl class="issue-rows">
+          <div class="irow"><dt>Issuer</dt><dd>Vivek Viroja</dd></div>
+          <div class="irow"><dt>Issue type</dt><dd>Initial Public Offering… of a career</dd></div>
+          <div class="irow"><dt>Role sought</dt><dd>AI / Backend / Game Developer</dd></div>
+          <div class="irow"><dt>Sectors</dt><dd>AI · Backend · Game Dev</dd></div>
+          <div class="irow"><dt>Price band*</dt><dd>One good team + real problems</dd></div>
+          <div class="irow"><dt>Lot size</dt><dd>1 developer, full commitment</dd></div>
+          <div class="irow"><dt>Listing venue</dt><dd>Your engineering team</dd></div>
+          <div class="irow"><dt>Registrar</dt><dd><a href="mailto:vivekviroja3@gmail.com">vivekviroja3@gmail.com</a></dd></div>
+        </dl>
+        <div class="countdown">
+          <small>Fictional listing bell · 1 Jan 2027</small>
+          <div class="cd-grid" role="timer" aria-label="Countdown to the fictional listing bell on 1 January 2027">
+            <div class="cd-cell"><b id="cdD">–</b><span>Days</span></div>
+            <div class="cd-cell"><b id="cdH">–</b><span>Hours</span></div>
+            <div class="cd-cell"><b id="cdM">–</b><span>Mins</span></div>
+            <div class="cd-cell"><b id="cdS">–</b><span>Secs</span></div>
+          </div>
+          <p class="cd-note">The bell is theatre. The subscription window is real: it closes when the right team hires him.</p>
+        </div>
+      </aside>
     </div>
-  </header>
 
-  <!-- ================= HERO ================= -->
-  <div class="hero" id="hero">
-    <figure class="polaroid tape drag" style="margin:0" aria-label="Illustrated polaroid of a sci-fi hangar scene">
-      <svg class="scene" viewBox="0 0 220 190" role="img" aria-label="A sci-fi hangar at dusk with a spacecraft and rows of troops">
-        <rect width="220" height="190" fill="#1d2547"/>
-        <circle cx="176" cy="38" r="20" fill="#f2622e"/>
-        <circle cx="34" cy="30" r="2.4" fill="#fdf8ec"/><circle cx="70" cy="18" r="1.8" fill="#fdf8ec"/>
-        <circle cx="118" cy="34" r="2" fill="#fdf8ec"/><circle cx="150" cy="70" r="1.6" fill="#fdf8ec"/>
-        <circle cx="24" cy="74" r="1.6" fill="#fdf8ec"/><circle cx="96" cy="58" r="1.5" fill="#fdf8ec"/>
-        <path d="M18 190 L52 96 L168 96 L202 190 Z" fill="#11172e"/>
-        <path d="M52 96 L110 62 L168 96" fill="none" stroke="#8fd0cb" stroke-width="3"/>
-        <ellipse cx="110" cy="118" rx="34" ry="9" fill="#c4b3ec"/>
-        <path d="M88 118 L110 100 L132 118 Z" fill="#fdf8ec"/>
-        <rect x="104" y="124" width="12" height="16" fill="#f5c84c"/>
-        <g fill="#fdf8ec">
-          <circle cx="58" cy="156" r="4"/><rect x="54" y="160" width="8" height="18" rx="3"/>
-          <circle cx="82" cy="156" r="4"/><rect x="78" y="160" width="8" height="18" rx="3"/>
-          <circle cx="138" cy="156" r="4"/><rect x="134" y="160" width="8" height="18" rx="3"/>
-          <circle cx="162" cy="156" r="4"/><rect x="158" y="160" width="8" height="18" rx="3"/>
-        </g>
-        <rect y="180" width="220" height="10" fill="#0b0f20"/>
-      </svg>
-      <figcaption>that's my kind of world</figcaption>
-    </figure>
-
-    <div class="hero-main">
-      <span class="spark" aria-hidden="true">✦</span>
-      <h1>VIVEK</h1>
-      <svg class="squiggle" viewBox="0 0 640 18" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M4 12 C 120 4, 240 16, 360 9 S 560 5, 636 11" fill="none" stroke="#f2622e" stroke-width="4" stroke-linecap="round"/>
-      </svg>
-      <p class="tagline">I'm Vivek Viroja. I build AI backends and web apps, and sometimes whole game worlds in Unreal Engine.</p>
-      <p class="cats">python &amp; ai <span class="star">✳</span> web apps <span class="star">✳</span> <span class="hl">game dev</span></p>
+    <div class="disclaimer" role="note">
+      <span class="ico" aria-hidden="true">⚠️</span>
+      <p><strong>Playful disclaimer:</strong> VIVEK LTD is a fictional company and this is a portfolio, not a security. There are no shares, no returns and nothing to buy — every price, index, rating and allocation on this page is a metaphor for skills and projects. The only real offer here is a developer looking for his next team.</p>
     </div>
-
-    <div class="notes-row" id="notesRow">
-      <div class="note note-pink drag">now: designing Armaments Tycoon</div>
-      <div class="note note-teal drag">python · fastapi · ue5</div>
-      <div class="note note-lav drag">drag me →</div>
-    </div>
-    <p class="drag-hint">you can drag these around <span class="arrow">⤴</span></p>
   </div>
 
-  <!-- ================= PROJECTS ================= -->
-  <section aria-labelledby="made">
-    <p class="kicker">apps &amp; worlds,</p>
-    <h2 id="made">stuff i made</h2>
-    <svg class="head-squiggle" viewBox="0 0 340 14" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M3 9 C 80 3, 170 12, 337 6" fill="none" stroke="#f2622e" stroke-width="4" stroke-linecap="round"/>
-    </svg>
-
-    <div class="cards">
-      <article class="card tape">
-        <div class="card-head">
-          <div class="icon icon-penny" aria-hidden="true">P</div>
-          <div>
-            <h3>Penny</h3>
-            <div class="meta">Expense app · Live</div>
-          </div>
+  <!-- CHART -->
+  <section class="block" id="chart">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker">Market performance</p>
+          <h2>The growth chart</h2>
+          <p class="lede">A fictional “skill index” plotted over real milestones — diploma to B.Tech, first APIs to Unreal worlds. Hover or tap a point; switch the range.</p>
         </div>
-        <p>a full-stack expense tracker with budgets, recurring expenses and workspace analytics — built and deployed, not just designed.</p>
-        <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Firebase</span><span class="tag">Netlify</span></div>
-        <a class="demo-link" href="mailto:vivekviroja3@gmail.com?subject=Penny%20demo">Ask me for the demo →</a>
-      </article>
-
-      <article class="card tape">
-        <div class="card-head">
-          <div class="icon icon-chat" aria-hidden="true">文</div>
-          <div>
-            <h3>Real-time Chat Translation</h3>
-            <div class="meta">2024–2025 · NLP Library</div>
-          </div>
+        <div class="range-btns" role="group" aria-label="Chart range">
+          <button type="button" id="range1y" aria-pressed="false">1Y</button>
+          <button type="button" id="rangeAll" aria-pressed="true">ALL</button>
         </div>
-        <p>a library that translates chat in real time, with a soft spot for language dialects — so people can actually talk across languages.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Real-time</span></div>
-      </article>
-
-      <article class="card tape">
-        <div class="card-head">
-          <div class="icon icon-scifi" aria-hidden="true">✦</div>
-          <div>
-            <h3>Sci-Fi Troop Assembly</h3>
-            <div class="meta">Unreal Engine 5 · Cinematic</div>
-          </div>
-        </div>
-        <p>a large-scale sci-fi hangar in UE5, with Sequencer camera work for the spacecraft arrival and troop formations.</p>
-        <div class="tags"><span class="tag">UE5</span><span class="tag">Environment</span><span class="tag">Sequencer</span></div>
-        <a class="demo-link" href="mailto:vivekviroja3@gmail.com?subject=Sci-Fi%20Troop%20Assembly%20demo">Ask me for the demo →</a>
-      </article>
-
-      <article class="card tape soon">
-        <div class="card-head">
-          <div class="icon icon-arm" aria-hidden="true">A</div>
-          <div>
-            <h3>Armaments Tycoon</h3>
-            <div class="meta">Soon · In progress</div>
-          </div>
-        </div>
-        <p>my big one: a first-person industrial simulator where you run a defense contractor — production, assembly, QC, convoys and tenders.</p>
-        <div class="tags"><span class="tag">UE5</span><span class="tag">Simulator</span><span class="tag">First-person</span></div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ================= SKILLS ================= -->
-  <section aria-labelledby="tools">
-    <p class="kicker">the toolbox,</p>
-    <h2 id="tools">tools i reach for</h2>
-    <svg class="head-squiggle" viewBox="0 0 340 14" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M3 9 C 80 3, 170 12, 337 6" fill="none" stroke="#e8a13a" stroke-width="4" stroke-linecap="round"/>
-    </svg>
-
-    <div class="skills">
-      <div class="skill">
-        <h3>Backend &amp; AI</h3>
-        <ul>
-          <li>Python</li><li>FastAPI · Django · Flask</li><li>REST APIs</li>
-          <li>ML · NLP · LLM</li><li>AI agents</li>
-        </ul>
       </div>
-      <div class="skill">
-        <h3>Frontend</h3>
-        <ul>
-          <li>React</li><li>TypeScript</li><li>Full-stack apps</li><li>Netlify deploys</li>
-        </ul>
-      </div>
-      <div class="skill">
-        <h3>Game Dev</h3>
-        <ul>
-          <li>Unreal Engine 5</li><li>Environment design</li><li>Cinematic sequencing</li><li>Simulator design</li>
-        </ul>
-      </div>
-      <div class="skill">
-        <h3>Data &amp; Tools</h3>
-        <ul>
-          <li>SQL · MySQL · MSSQL</li><li>SQLite · Firebase</li>
-          <li>TensorFlow · Keras</li><li>Git · Docker · n8n</li>
-        </ul>
+      <div class="panel">
+        <div class="chart-wrap" id="chartWrap">
+          <svg id="chartSvg" viewBox="0 0 900 360" role="img" aria-label="Line chart of a fictional skill index rising from 2020 to 2026, with milestone points"></svg>
+          <div class="chart-tip" id="chartTip" aria-hidden="true"></div>
+        </div>
+        <div class="milestone-chips" id="milestoneChips" aria-label="Chart milestones"></div>
+        <div class="chart-foot">
+          <span>* SKILL INDEX — FICTIONAL METAPHOR, NOT A FINANCIAL METRIC</span>
+          <span id="chartRangeLabel">RANGE: 2020 → 2026</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= EDUCATION ================= -->
-  <section aria-labelledby="studied">
-    <p class="kicker">on paper,</p>
-    <h2 id="studied">where i studied</h2>
-    <svg class="head-squiggle" viewBox="0 0 340 14" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M3 9 C 80 3, 170 12, 337 6" fill="none" stroke="#1d7a72" stroke-width="4" stroke-linecap="round"/>
-    </svg>
+  <!-- ALLOCATION + ANALYST -->
+  <section class="block" id="allocation">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker">Portfolio composition</p>
+          <h2>Asset allocation &amp; analyst desk</h2>
+          <p class="lede">Where the focus is invested, and what the (entirely fictional) analysts say about each holding. Tap a slice or a row.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="panel panel-pad">
+          <div class="alloc-flex">
+            <div class="donut-box">
+              <svg viewBox="0 0 210 210" id="donutSvg" role="img" aria-label="Donut chart: AI and ML 38 percent, Backend 34 percent, Game development 28 percent of focus"></svg>
+              <div class="donut-center"><b id="donutPct">38%</b><span id="donutName">AI / ML</span></div>
+            </div>
+            <div class="alloc-list" id="allocList"></div>
+          </div>
+          <div class="alloc-detail" id="allocDetail" aria-live="polite"></div>
+          <p class="panel-note">* Allocation = share of learning &amp; building focus. A metaphor, not a measurement.</p>
+        </div>
 
-    <div class="edu">
-      <article class="card tape">
-        <div class="years">2023–26</div>
-        <h3>Parul University</h3>
-        <p>B.Tech, Computer Science &amp; Engineering.</p>
-      </article>
-      <article class="card tape">
-        <div class="years">2020–23</div>
-        <h3>Atmiya College</h3>
-        <p>Diploma, Computer Science &amp; Engineering (GTU).</p>
-      </article>
-      <article class="card tape">
-        <div class="years">GCP</div>
-        <h3>Google Cloud</h3>
-        <p>certified in Machine Learning APIs, and preparing data for ML APIs.</p>
-      </article>
+        <div class="panel panel-pad">
+          <p class="sec-kicker" style="margin-bottom:4px">Analyst ratings*</p>
+          <div class="rating-row"><div class="who"><b>Python &amp; FastAPI</b><span>The core holding — APIs, automation, AI backends</span></div><span class="verdict v-strong">STRONG BUY</span></div>
+          <div class="rating-row"><div class="who"><b>ML · NLP · LLMs</b><span>Translation library shipped; Google Cloud ML APIs certified</span></div><span class="verdict v-buy">BUY</span></div>
+          <div class="rating-row"><div class="who"><b>React &amp; TypeScript</b><span>Penny expense app, built end-to-end with Firebase</span></div><span class="verdict v-buy">BUY</span></div>
+          <div class="rating-row"><div class="who"><b>Unreal Engine 5</b><span>Cinematic shipped; a full simulator in development</span></div><span class="verdict v-acc">ACCUMULATE</span></div>
+          <p class="panel-note">* Ratings by the VIVEK LTD research desk of one. Playful, but the projects behind them are real — see results below.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ================= FACTS ================= -->
-  <section aria-labelledby="facts">
-    <p class="kicker">also,</p>
-    <h2 id="facts">a few facts</h2>
-    <svg class="head-squiggle" viewBox="0 0 340 14" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M3 9 C 80 3, 170 12, 337 6" fill="none" stroke="#8b6fd8" stroke-width="4" stroke-linecap="round"/>
-    </svg>
+  <!-- PROJECTS -->
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker">Quarterly results &amp; product launches</p>
+          <h2>The results are in</h2>
+          <p class="lede">Four product lines, reported like earnings. Filter by sector, expand any card for the full disclosure.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects by sector">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All sectors</button>
+          <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI</button>
+          <button type="button" class="filter-btn" data-filter="product" aria-pressed="false">Product / Backend</button>
+          <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">Game Dev</button>
+        </div>
+      </div>
 
-    <div class="facts">
-      <div class="fact">Computer science, twice over — diploma first, then the B.Tech.</div>
-      <div class="fact">My projects jump from expense tracking to sci-fi hangars.</div>
-      <div class="fact">NLP translation, AI agents and game cinematics — same toolbox.</div>
-      <div class="fact">FastAPI on the back, React on the front, UE5 for the worlds.</div>
-      <div class="fact">Armaments Tycoon is the big simulator I'm designing now.</div>
-      <div class="fact">Based in India, building for the web — and for players.</div>
+      <div class="proj-grid" id="projGrid">
+        <article class="proj" data-sector="product">
+          <div class="proj-top"><span class="q">Product launch · Fintech</span><span class="badge badge-open">SHIPPED</span></div>
+          <h3>Penny — Expense App</h3>
+          <p class="headline">A personal expense tracker that turns everyday spending into a clear, glanceable picture.</p>
+          <div class="metrics">
+            <div class="metric"><small>Stack</small><b>React · TS</b></div>
+            <div class="metric"><small>Backend</small><b>Firebase</b></div>
+            <div class="metric"><small>Signal</small><b>End-to-end product</b></div>
+          </div>
+          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Firebase</span><span class="tag">Product UI</span></div>
+          <div class="proj-detail" id="d-penny">
+            <p><b>What it is:</b> Penny helps a user record expenses and actually understand where the money goes — built as a complete product, not a tutorial clone.</p>
+            <p><b>What it proves:</b> frontend craft with React + TypeScript, real data handling with Firebase, and product thinking about the person on the other side of the screen.</p>
+          </div>
+          <div class="proj-foot">
+            <span class="ticker-sym">VIVEK:PENNY ▲</span>
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="d-penny">Full disclosure ↓</button>
+          </div>
+        </article>
+
+        <article class="proj" data-sector="ai">
+          <div class="proj-top"><span class="q">Quarterly result · AI / NLP</span><span class="badge badge-cyan">LIBRARY</span></div>
+          <h3>Real-time Chat Translation Library</h3>
+          <p class="headline">An NLP library that translates chat messages in real time, so language stops being a wall between people.</p>
+          <div class="metrics">
+            <div class="metric"><small>Domain</small><b>NLP</b></div>
+            <div class="metric"><small>Mode</small><b>Real-time</b></div>
+            <div class="metric"><small>Signal</small><b>Reusable library</b></div>
+          </div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">ML APIs</span><span class="tag">Library design</span></div>
+          <div class="proj-detail" id="d-translate">
+            <p><b>What it is:</b> a reusable translation layer for chat — messages are translated as they flow, designed to drop into a messaging product.</p>
+            <p><b>What it proves:</b> applied NLP beyond notebooks: latency-aware design, clean library APIs, and shipping AI as something other developers can build on.</p>
+          </div>
+          <div class="proj-foot">
+            <span class="ticker-sym">VIVEK:NLP ▲</span>
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="d-translate">Full disclosure ↓</button>
+          </div>
+        </article>
+
+        <article class="proj" data-sector="game">
+          <div class="proj-top"><span class="q">Product launch · Unreal Engine</span><span class="badge badge-violet">CINEMATIC</span></div>
+          <h3>Sci-Fi Troop Assembly</h3>
+          <p class="headline">A UE5 cinematic sequence — a sci-fi troop assembling, staged with game-engine lighting and camera work.</p>
+          <div class="metrics">
+            <div class="metric"><small>Engine</small><b>Unreal 5</b></div>
+            <div class="metric"><small>Format</small><b>Cinematic</b></div>
+            <div class="metric"><small>Signal</small><b>Visual craft</b></div>
+          </div>
+          <div class="tags"><span class="tag">Unreal Engine 5</span><span class="tag">Sequencer</span><span class="tag">Lighting</span><span class="tag">Worldbuilding</span></div>
+          <div class="proj-detail" id="d-troop">
+            <p><b>What it is:</b> a real-time cinematic built in Unreal Engine 5 — composition, lighting and camera choreography in a sci-fi setting.</p>
+            <p><b>What it proves:</b> UE5 fluency beyond blueprints: scene staging, mood, and the patience to polish frames until they feel like film.</p>
+          </div>
+          <div class="proj-foot">
+            <span class="ticker-sym">VIVEK:UE5 ▲</span>
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="d-troop">Full disclosure ↓</button>
+          </div>
+        </article>
+
+        <article class="proj" data-sector="game">
+          <div class="proj-top"><span class="q">Upcoming launch · Simulator</span><span class="badge badge-amber">IN DEVELOPMENT</span></div>
+          <h3>Armaments Tycoon</h3>
+          <p class="headline">A first-person industrial simulator: run a defense contractor from parts production and QC to ports, convoys and army tenders.</p>
+          <div class="metrics">
+            <div class="metric"><small>Engine</small><b>Unreal 5</b></div>
+            <div class="metric"><small>Stage</small><b>Design / build</b></div>
+            <div class="metric"><small>Signal</small><b>Systems ambition</b></div>
+          </div>
+          <div class="tags"><span class="tag">Unreal Engine 5</span><span class="tag">Simulation</span><span class="tag">Game design</span><span class="tag">Economy systems</span></div>
+          <div class="proj-detail" id="d-tycoon">
+            <p><b>What it is:</b> Vivek's flagship in-progress game — a high-fidelity, hands-on simulator of the full weapon lifecycle: manufacture, quality control, logistics and bidding on country-army tenders.</p>
+            <p><b>What it proves:</b> long-horizon systems thinking — economy design, production pipelines and a GDD written before a line of gameplay. Honest status: in design/development, not yet shipped.</p>
+          </div>
+          <div class="proj-foot">
+            <span class="ticker-sym">VIVEK:TYCOON ◆ upcoming</span>
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="d-tycoon">Full disclosure ↓</button>
+          </div>
+        </article>
+      </div>
+      <p class="panel-note" style="margin-top:16px">No revenue, user or download figures are claimed for any product — because none were disclosed. The work itself is the disclosure; ask for a walkthrough.</p>
     </div>
   </section>
 
-  <!-- ================= CONTACT ================= -->
-  <section class="sayhi" aria-labelledby="sayhi">
-    <p class="kicker">if you want,</p>
-    <h2 id="sayhi">say hi</h2>
-    <svg class="head-squiggle" viewBox="0 0 340 14" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M3 9 C 80 3, 170 12, 337 6" fill="none" stroke="#e56b8c" stroke-width="4" stroke-linecap="round"/>
-    </svg>
-    <p>Want to talk AI, Python or game dev? Email me to say hi. I do reply.</p>
-    <div class="contact-row">
-      <a class="btn" href="mailto:vivekviroja3@gmail.com">vivekviroja3@gmail.com</a>
-      <a class="btn" href="https://linkedin.com/in/vivekviroja" target="_blank" rel="noopener">LinkedIn ↗</a>
+  <!-- COMPLIANCE + RISK -->
+  <section class="block" id="compliance">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker">Regulatory filings</p>
+          <h2>Compliance &amp; risk factors</h2>
+          <p class="lede">Education and certifications, filed properly. Then the section every honest prospectus needs: what could go wrong — and why it's manageable.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="panel panel-pad">
+          <p class="sec-kicker">Education &amp; certifications</p>
+          <div class="filing">
+            <span class="when">2023 – 2026</span>
+            <div><h3>B.Tech, Computer Science (D2D)</h3><p>Parul University — diploma-to-degree pathway, completing 2026.</p></div>
+            <span class="badge badge-open">FILED</span>
+          </div>
+          <div class="filing">
+            <span class="when">2020 – 2023</span>
+            <div><h3>Diploma, Computer Science</h3><p>Atmiya / GTU — the foundation years behind the chart's first climb.</p></div>
+            <span class="badge badge-open">FILED</span>
+          </div>
+          <div class="filing">
+            <span class="when">Certified</span>
+            <div><h3>Google Cloud — ML APIs</h3><p>Certifications in applying Google Cloud machine-learning APIs.</p></div>
+            <span class="badge badge-cyan">CERTIFIED</span>
+          </div>
+          <div class="filing">
+            <span class="when">Core stack</span>
+            <div><h3>Python · FastAPI · ML/NLP/LLM</h3><p>Plus React, TypeScript and Unreal Engine 5 across the portfolio.</p></div>
+            <span class="badge badge-violet">AUDITED*</span>
+          </div>
+          <p class="panel-note">* Audited by shipping projects, not by an auditor.</p>
+        </div>
+
+        <div class="panel panel-pad">
+          <p class="sec-kicker" style="color:var(--amber)">Risk factors — read carefully</p>
+          <div class="risk">
+            <h3><span class="rn">R1</span> Early-career issuer</h3>
+            <p>Vivek is at the start of his career, not a 10-year veteran. <b>Mitigation:</b> you get current-stack skills, fast learning, and someone who builds in public.</p>
+          </div>
+          <div class="risk">
+            <h3><span class="rn">R2</span> Still completing B.Tech (2026)</h3>
+            <p>Degree finishes in 2026, so start-date planning matters. <b>Mitigation:</b> diploma already in hand; ask him about availability directly.</p>
+          </div>
+          <div class="risk">
+            <h3><span class="rn">R3</span> Flagship game not yet shipped</h3>
+            <p>Armaments Tycoon is in design/development — ambition, not yet a launch. <b>Mitigation:</b> three finished pieces already prove he can ship.</p>
+          </div>
+          <div class="risk">
+            <h3><span class="rn">R4</span> Asks a lot of questions</h3>
+            <p>Expect “why” before “how”, and prototypes before opinions. <b>Mitigation:</b> most teams call this an asset after week one.</p>
+          </div>
+          <div class="risk">
+            <h3><span class="rn">R5</span> Three sectors, one person</h3>
+            <p>AI, backend and games is a wide mandate. <b>Mitigation:</b> that's the diversification story — point him at the intersection and he compounds.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + SUBSCRIBE -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="two-col">
+        <div>
+          <p class="sec-kicker">Investor relations</p>
+          <h2 style="font-size:clamp(28px,4.4vw,38px);margin:0 0 18px;line-height:1.1">Frequently asked, honestly answered</h2>
+          <div class="panel panel-pad faq" style="padding-top:6px;padding-bottom:6px">
+            <details>
+              <summary>Is this a real IPO?</summary>
+              <p class="ans">No — and that's stated right at the top. VIVEK LTD is a fictional framing for a real portfolio. There are no shares to buy; there's a developer to hire.</p>
+            </details>
+            <details>
+              <summary>What roles is Vivek looking for?</summary>
+              <p class="ans">AI Engineer, Backend Developer (Python/FastAPI), or Game Developer (Unreal Engine 5) roles — ideally where two of those overlap.</p>
+            </details>
+            <details>
+              <summary>What has he actually built?</summary>
+              <p class="ans">Penny, a React/TypeScript/Firebase expense app; a real-time chat translation library using NLP; and a UE5 sci-fi cinematic. Armaments Tycoon, a first-person industrial simulator, is in design/development.</p>
+            </details>
+            <details>
+              <summary>What's his education?</summary>
+              <p class="ans">Diploma in Computer Science (Atmiya/GTU, 2020–2023), then a D2D B.Tech in CSE at Parul University (2023–2026), plus Google Cloud ML APIs certifications.</p>
+            </details>
+            <details>
+              <summary>How do I “subscribe”?</summary>
+              <p class="ans">Use the form beside this FAQ — it simply opens your email app with a message addressed to Vivek. Or write directly to <a href="mailto:vivekviroja3@gmail.com">vivekviroja3@gmail.com</a>, or find him on <a href="https://www.linkedin.com/in/vivekviroja" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/vivek9010" target="_blank" rel="noopener">GitHub</a>.</p>
+            </details>
+          </div>
+        </div>
+
+        <div id="subscribe">
+          <p class="sec-kicker">Subscription form</p>
+          <h2 style="font-size:clamp(28px,4.4vw,38px);margin:0 0 18px;line-height:1.1">Apply for allotment</h2>
+          <div class="panel panel-pad">
+            <form class="subscribe" id="hireForm" novalidate>
+              <div class="field">
+                <label for="fName">Your name *</label>
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma" required>
+              </div>
+              <div class="field">
+                <label for="fCompany">Company / team *</label>
+                <input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="e.g. Acme AI" required>
+              </div>
+              <div class="field">
+                <label for="fRole">Role you're hiring for</label>
+                <select id="fRole" name="role">
+                  <option>AI Engineer</option>
+                  <option>Backend Developer (Python / FastAPI)</option>
+                  <option>Game Developer (Unreal Engine 5)</option>
+                  <option>Full-stack / Product Developer</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fMsg">Message</label>
+                <textarea id="fMsg" name="message" placeholder="Tell Vivek about the role, the team, and what you'd build together…"></textarea>
+              </div>
+              <p class="form-msg" id="formMsg" role="alert"></p>
+              <button class="btn btn-primary" type="submit" style="width:100%">Submit subscription → opens your email</button>
+              <p class="form-note">No backend, no data collection: this form only composes an email in your own mail app, addressed to vivekviroja3@gmail.com. Nothing is sent until you press send there.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="final">
+        <div class="bell" aria-hidden="true">🔔</div>
+        <h2>The bell is about to ring.<br><em>Invest = Hire Vivek.</em></h2>
+        <p>Every portfolio says “hire me”. This one filed a prospectus. If your team needs AI, backend or game-engine firepower — get your allotment before someone else lists him.</p>
+        <div class="final-ctas">
+          <a class="btn btn-primary" href="mailto:vivekviroja3@gmail.com?subject=Allotment%20request%20%E2%80%94%20hiring%20Vivek%20Viroja">✉ vivekviroja3@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/vivekviroja" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/vivek9010" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <footer>
-    <span class="spark">✦</span> Made by Vivek · itsvivek.is-a.dev
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <strong style="color:var(--muted)">VIVEK LTD</strong> — a fictional IPO portfolio by Vivek Viroja.<br>
+          Not a security, not investment advice, no shares exist. All figures are metaphors.
+        </div>
+        <nav aria-label="Footer">
+          <a href="#chart">Growth</a> · <a href="#projects">Results</a> · <a href="#compliance">Filings</a> ·
+          <a href="mailto:vivekviroja3@gmail.com">Email</a> ·
+          <a href="https://www.linkedin.com/in/vivekviroja" target="_blank" rel="noopener">LinkedIn</a> ·
+          <a href="https://github.com/vivek9010" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </div>
   </footer>
 </div>
 
+<!-- RECRUITER MODE -->
+<section id="recruiterView" hidden aria-label="Plain resume view">
+  <div class="rec-bar">
+    <div class="wrap rec-bar-in">
+      <strong>Recruiter Mode — plain resume, 30 seconds</strong>
+      <button class="btn btn-primary btn-sm" type="button" id="backToIpo">← Back to the IPO</button>
+    </div>
+  </div>
+  <div class="rec-wrap">
+    <h1>Vivek <span class="ltd">Viroja</span></h1>
+    <p class="rec-role">AI / Backend / Game Developer</p>
+    <p class="rec-contact">
+      <a href="mailto:vivekviroja3@gmail.com">vivekviroja3@gmail.com</a> ·
+      <a href="https://www.linkedin.com/in/vivekviroja" target="_blank" rel="noopener">linkedin.com/in/vivekviroja</a> ·
+      <a href="https://github.com/vivek9010" target="_blank" rel="noopener">github.com/vivek9010</a>
+    </p>
+    <p>Developer working across AI systems, Python/FastAPI backends and Unreal Engine 5 — with shipped projects in each: a real-time NLP chat translation library, a React/TypeScript expense app, and a UE5 cinematic, plus a first-person industrial simulator in development.</p>
+
+    <h2>Projects</h2>
+    <div class="rec-item">
+      <h3>Penny — Expense App</h3>
+      <p class="meta">React · TypeScript · Firebase</p>
+      <p>Personal expense tracker built end-to-end as a complete product, turning everyday spending into a clear, glanceable picture.</p>
+    </div>
+    <div class="rec-item">
+      <h3>Real-time Chat Translation Library</h3>
+      <p class="meta">Python · NLP · ML APIs</p>
+      <p>Reusable NLP library that translates chat messages in real time, designed to drop into a messaging product.</p>
+    </div>
+    <div class="rec-item">
+      <h3>Sci-Fi Troop Assembly</h3>
+      <p class="meta">Unreal Engine 5 · Cinematic</p>
+      <p>Real-time UE5 cinematic sequence with staged lighting, composition and camera choreography.</p>
+    </div>
+    <div class="rec-item">
+      <h3>Armaments Tycoon <span style="color:#8a6d00">(in development)</span></h3>
+      <p class="meta">Unreal Engine 5 · Simulation · Game design</p>
+      <p>First-person industrial simulator: run a defense contractor from parts production and QC through ports, convoys and army tenders.</p>
+    </div>
+
+    <h2>Skills</h2>
+    <div class="rec-skills">
+      <span>Python</span><span>FastAPI</span><span>Machine Learning</span><span>NLP</span><span>LLMs</span>
+      <span>React</span><span>TypeScript</span><span>Firebase</span><span>Unreal Engine 5</span>
+    </div>
+
+    <h2>Education &amp; certifications</h2>
+    <div class="rec-item">
+      <h3>B.Tech, Computer Science &amp; Engineering (D2D)</h3>
+      <p class="meta">Parul University · 2023 – 2026</p>
+    </div>
+    <div class="rec-item">
+      <h3>Diploma, Computer Science</h3>
+      <p class="meta">Atmiya / GTU · 2020 – 2023</p>
+    </div>
+    <div class="rec-item">
+      <h3>Google Cloud — ML APIs certifications</h3>
+      <p class="meta">Google Cloud</p>
+    </div>
+
+    <h2>Contact</h2>
+    <p>Email <a href="mailto:vivekviroja3@gmail.com">vivekviroja3@gmail.com</a> — or use the subscription form in the IPO view, which does the same thing with more theatre.</p>
+  </div>
+</section>
+</main>
+
 <script>
 (function(){
-  /* ---- theme: start from system preference, toggle flips it ---- */
-  var root = document.documentElement;
-  var toggle = document.getElementById('themeToggle');
-  function setTheme(dark){
-    root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    toggle.textContent = dark ? 'Lights on' : 'Lights off';
-    toggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- ticker ---------- */
+  var ticks = [
+    ["VIVEK","248.6","▲ 26.8%","up"],["PYTHON","core holding","STRONG BUY","up"],
+    ["FASTAPI","APIs built","▲","up"],["NLP","translation shipped","▲","up"],
+    ["REACT+TS","Penny built","▲","up"],["UE5","cinematic done","▲","up"],
+    ["TYCOON","in development","◆ upcoming","flat"],["LLM","learning curve","▲ steep","up"],
+    ["B.TECH","2026","on track","up"],["HIRING","subscription","OPEN","up"]
+  ];
+  var track = document.getElementById("tickerTrack");
+  var html = "";
+  for (var r=0;r<2;r++){
+    ticks.forEach(function(t){
+      html += '<span class="tick"><b>'+t[0]+'</b> '+t[1]+' <span class="'+t[3]+'">'+t[2]+'</span></span>';
+    });
   }
-  setTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  toggle.addEventListener('click', function(){
-    setTheme(root.getAttribute('data-theme') !== 'dark');
+  track.innerHTML = html;
+
+  /* ---------- IST clock + countdown ---------- */
+  var clockEl = document.getElementById("istClock");
+  function pad(n){ return (n<10?"0":"")+n; }
+  function tickClock(){
+    try{
+      var now = new Date();
+      var ist = new Date(now.toLocaleString("en-US",{timeZone:"Asia/Kolkata"}));
+      clockEl.textContent = pad(ist.getHours())+":"+pad(ist.getMinutes())+":"+pad(ist.getSeconds())+" IST";
+    }catch(e){ clockEl.textContent = "IST"; }
+  }
+  tickClock(); setInterval(tickClock,1000);
+
+  var target = new Date("2027-01-01T00:00:00+05:30").getTime();
+  var cdD=document.getElementById("cdD"),cdH=document.getElementById("cdH"),
+      cdM=document.getElementById("cdM"),cdS=document.getElementById("cdS");
+  function tickCd(){
+    var diff = target - Date.now();
+    if (diff <= 0){ cdD.textContent="0";cdH.textContent="00";cdM.textContent="00";cdS.textContent="00"; return; }
+    var s = Math.floor(diff/1000);
+    cdD.textContent = Math.floor(s/86400);
+    cdH.textContent = pad(Math.floor(s%86400/3600));
+    cdM.textContent = pad(Math.floor(s%3600/60));
+    cdS.textContent = pad(s%60);
+  }
+  tickCd(); setInterval(tickCd,1000);
+
+  /* ---------- playful index tick ---------- */
+  var idx = 248.6, idxEl = document.getElementById("indexVal");
+  if (!reduced){
+    setInterval(function(){
+      var delta = (Math.random()-0.42)*0.6;
+      idx = Math.max(240, Math.min(258, idx+delta));
+      idxEl.textContent = idx.toFixed(1);
+      idxEl.className = "val " + (delta>=0 ? "flash-up" : "flash-down");
+      setTimeout(function(){ idxEl.className="val"; }, 650);
+    }, 3200);
+  }
+
+  /* ---------- chart ---------- */
+  var DATA = {
+    all: {
+      label:"RANGE: 2020 → 2026",
+      points:[
+        {x:"2020",v:42, note:"Diploma in CSE begins at Atmiya / GTU. The IPO story starts."},
+        {x:"2021",v:58, note:"CS foundations — programming, data structures, first builds."},
+        {x:"2022",v:74, note:"Deeper into code: projects over theory, every semester."},
+        {x:"2023",v:103,note:"Diploma complete. D2D B.Tech begins at Parul University."},
+        {x:"2024",v:141,note:"Python, APIs and machine learning become the core stack."},
+        {x:"2025",v:196,note:"Products ship: Penny, NLP translation, UE5 cinematic."},
+        {x:"2026",v:248.6,note:"IPO opens. B.Tech completing — ready to list with a team."}
+      ]
+    },
+    y1: {
+      label:"RANGE: LAST 12 MONTHS (FICTIONAL INDEX)",
+      points:[
+        {x:"Jan",v:196,note:"Backend depth: FastAPI services and clean API design."},
+        {x:"Mar",v:208,note:"AI/NLP work: translation library thinking, LLM experiments."},
+        {x:"May",v:214,note:"Product polish: Penny's UI and data flows refined."},
+        {x:"Jul",v:226,note:"Unreal Engine 5: cinematic craft and worldbuilding."},
+        {x:"Sep",v:233,note:"Armaments Tycoon: GDD, systems and economy design."},
+        {x:"Nov",v:242,note:"Portfolio season: packaging the work like a product."},
+        {x:"Dec",v:248.6,note:"Subscription opens. Allotment pending — your move."}
+      ]
+    }
+  };
+  var svg = document.getElementById("chartSvg");
+  var tip = document.getElementById("chartTip");
+  var wrap = document.getElementById("chartWrap");
+  var chips = document.getElementById("milestoneChips");
+  var NS = "http://www.w3.org/2000/svg";
+  var W=900,H=360,PAD={l:56,r:26,t:26,b:44};
+  var current = "all";
+
+  function el(name,attrs){
+    var e=document.createElementNS(NS,name);
+    for (var k in attrs) e.setAttribute(k,attrs[k]);
+    return e;
+  }
+  function showTip(p,px,py){
+    tip.innerHTML = "<b>"+p.x+" · index "+p.v+"</b><span>"+p.note+"</span>";
+    var rect = wrap.getBoundingClientRect();
+    var x = px/ W * rect.width, y = py/ H * (rect.height-28) + 20;
+    x = Math.max(105, Math.min(rect.width-105, x));
+    tip.style.left = x+"px"; tip.style.top = y+"px";
+    tip.classList.add("show");
+  }
+  function hideTip(){ tip.classList.remove("show"); }
+
+  function drawChart(key){
+    current = key;
+    var pts = DATA[key].points;
+    document.getElementById("chartRangeLabel").textContent = DATA[key].label;
+    document.getElementById("range1y").setAttribute("aria-pressed", key==="y1" ? "true":"false");
+    document.getElementById("rangeAll").setAttribute("aria-pressed", key==="all" ? "true":"false");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    hideTip();
+
+    var maxV = 270, minV = 0;
+    var iw = W-PAD.l-PAD.r, ih = H-PAD.t-PAD.b;
+    function X(i){ return PAD.l + iw * i/(pts.length-1); }
+    function Y(v){ return PAD.t + ih * (1-(v-minV)/(maxV-minV)); }
+
+    var defs = el("defs",{});
+    defs.innerHTML = '<linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">'+
+      '<stop offset="0" stop-color="#22e58a" stop-opacity="0.30"/>'+
+      '<stop offset="1" stop-color="#22e58a" stop-opacity="0"/></linearGradient>';
+    svg.appendChild(defs);
+
+    [0,50,100,150,200,250].forEach(function(g){
+      svg.appendChild(el("line",{x1:PAD.l,x2:W-PAD.r,y1:Y(g),y2:Y(g),stroke:"#1d2a3d","stroke-width":1,"stroke-dasharray":g===0?"0":"3 5"}));
+      var t=el("text",{x:PAD.l-10,y:Y(g)+4,"text-anchor":"end",fill:"#677d97","font-size":12,"font-family":"IBM Plex Mono, monospace"});
+      t.textContent=g; svg.appendChild(t);
+    });
+
+    var line="", area="";
+    pts.forEach(function(p,i){
+      line += (i===0?"M":"L")+X(i).toFixed(1)+" "+Y(p.v).toFixed(1)+" ";
+    });
+    area = line + "L"+X(pts.length-1)+" "+Y(0)+" L"+X(0)+" "+Y(0)+" Z";
+    svg.appendChild(el("path",{d:area,fill:"url(#areaG)"}));
+    var path = el("path",{d:line,fill:"none",stroke:"#22e58a","stroke-width":3,"stroke-linejoin":"round","stroke-linecap":"round"});
+    svg.appendChild(path);
+    if (!reduced && path.getTotalLength){
+      var len = path.getTotalLength();
+      path.style.strokeDasharray = len;
+      path.style.strokeDashoffset = len;
+      path.getBoundingClientRect();
+      path.style.transition = "stroke-dashoffset 1.1s ease";
+      path.style.strokeDashoffset = "0";
+    }
+
+    chips.innerHTML = "";
+    pts.forEach(function(p,i){
+      var g = el("g",{class:"pt",tabindex:"0",role:"button","aria-label":p.x+", skill index "+p.v+". "+p.note});
+      g.appendChild(el("circle",{cx:X(i),cy:Y(p.v),r:16,fill:"transparent"}));
+      g.appendChild(el("circle",{class:"core",cx:X(i),cy:Y(p.v),r:6}));
+      var t=el("text",{x:X(i),y:H-16,"text-anchor":"middle",fill:"#9db0c6","font-size":13,"font-family":"IBM Plex Mono, monospace"});
+      t.textContent=p.x; svg.appendChild(t);
+      function activate(){
+        svg.querySelectorAll(".pt").forEach(function(n){n.classList.remove("active");});
+        chips.querySelectorAll(".chip").forEach(function(n){n.classList.remove("active");});
+        g.classList.add("active");
+        var chip = chips.children[i]; if (chip) chip.classList.add("active");
+        showTip(p,X(i),Y(p.v));
+      }
+      g.addEventListener("mouseenter",activate);
+      g.addEventListener("focus",activate);
+      g.addEventListener("click",activate);
+      g.addEventListener("mouseleave",hideTip);
+      g.addEventListener("blur",hideTip);
+      g.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); activate(); }});
+      svg.appendChild(g);
+
+      var chip=document.createElement("button");
+      chip.type="button"; chip.className="chip"; chip.textContent=p.x+" · "+p.v;
+      chip.addEventListener("click",activate);
+      chip.addEventListener("mouseenter",activate);
+      chips.appendChild(chip);
+    });
+  }
+  document.getElementById("range1y").addEventListener("click",function(){ drawChart("y1"); });
+  document.getElementById("rangeAll").addEventListener("click",function(){ drawChart("all"); });
+  drawChart("all");
+
+  /* ---------- allocation donut ---------- */
+  var ALLOC = [
+    {name:"AI / ML", pct:38, color:"#22e58a",
+     detail:"<b>AI / ML — the growth engine.</b> NLP translation library shipped, Google Cloud ML APIs certified, LLM systems as the current frontier.",
+     tags:["Python","NLP","Machine Learning","LLMs","ML APIs"]},
+    {name:"Backend", pct:34, color:"#38c8ff",
+     detail:"<b>Backend — the cash cow.</b> Python and FastAPI services, clean API design, and the server side behind every product in the portfolio.",
+     tags:["Python","FastAPI","REST APIs","Firebase"]},
+    {name:"Game Dev", pct:28, color:"#9d7bff",
+     detail:"<b>Game development — the moonshot.</b> UE5 cinematic shipped; Armaments Tycoon, a first-person industrial simulator, in design and development.",
+     tags:["Unreal Engine 5","Simulation","Game design","Cinematic"]}
+  ];
+  var donut = document.getElementById("donutSvg");
+  var allocList = document.getElementById("allocList");
+  var C = 2*Math.PI*80, offset = 0, segs = [], allocBtns = [];
+  ALLOC.forEach(function(a,i){
+    var seg = el("circle",{class:"donut-seg",cx:105,cy:105,r:80,stroke:a.color,
+      "stroke-dasharray":(C*a.pct/100-3)+" "+(C-C*a.pct/100+3),
+      "stroke-dashoffset":-offset});
+    seg.setAttribute("tabindex","0");
+    seg.setAttribute("role","button");
+    seg.setAttribute("aria-label",a.name+", "+a.pct+" percent of focus");
+    donut.appendChild(seg); segs.push(seg);
+    offset += C*a.pct/100;
+
+    var btn = document.createElement("button");
+    btn.type="button"; btn.className="alloc-btn"; btn.style.color=a.color;
+    btn.setAttribute("aria-pressed","false");
+    btn.innerHTML = '<span class="sw" style="background:'+a.color+'"></span><span class="nm" style="color:var(--ink)">'+a.name+'</span><span class="pc">'+a.pct+'%</span>';
+    allocList.appendChild(btn); allocBtns.push(btn);
+
+    function activate(){ setAlloc(i); }
+    seg.addEventListener("mouseenter",activate);
+    seg.addEventListener("click",activate);
+    seg.addEventListener("focus",activate);
+    seg.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); activate(); }});
+    btn.addEventListener("click",activate);
+    btn.addEventListener("mouseenter",activate);
+  });
+  function setAlloc(i){
+    var a = ALLOC[i];
+    segs.forEach(function(s,j){ s.classList.toggle("active",j===i); s.classList.toggle("dim",j!==i); });
+    allocBtns.forEach(function(b,j){ b.classList.toggle("active",j===i); b.setAttribute("aria-pressed", j===i?"true":"false"); });
+    document.getElementById("donutPct").textContent = a.pct+"%";
+    document.getElementById("donutPct").style.color = a.color;
+    document.getElementById("donutName").textContent = a.name;
+    document.getElementById("allocDetail").innerHTML =
+      a.detail + '<div class="tags">' + a.tags.map(function(t){return '<span class="tag">'+t+"</span>";}).join("") + "</div>";
+  }
+  setAlloc(0);
+
+  /* ---------- project filters + expand ---------- */
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var cards = document.querySelectorAll(".proj");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter");
+      cards.forEach(function(c){
+        c.hidden = !(f==="all" || c.getAttribute("data-sector")===f);
+      });
+    });
+  });
+  document.querySelectorAll(".expand-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var panel = document.getElementById(btn.getAttribute("aria-controls"));
+      var open = panel.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true":"false");
+      btn.textContent = open ? "Close disclosure ↑" : "Full disclosure ↓";
+    });
   });
 
-  /* ---- live India clock ---- */
-  var clock = document.getElementById('clock');
-  function tick(){
-    try{
-      clock.textContent = new Intl.DateTimeFormat('en-GB',{
-        hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false,
-        timeZone:'Asia/Kolkata'
-      }).format(new Date());
-    }catch(e){ clock.textContent = ''; }
+  /* ---------- recruiter mode ---------- */
+  var ipoView = document.getElementById("ipoView");
+  var recView = document.getElementById("recruiterView");
+  var topbar = document.querySelector(".topbar");
+  var ticker = document.querySelector(".ticker");
+  function setMode(rec){
+    ipoView.hidden = rec;
+    recView.hidden = !rec;
+    topbar.hidden = rec;
+    ticker.hidden = rec;
+    window.scrollTo({top:0,behavior:"instant"});
+    if (rec) document.getElementById("backToIpo").focus({preventScroll:true});
   }
-  tick(); setInterval(tick, 1000);
+  document.querySelectorAll("[data-recruiter]").forEach(function(b){
+    b.addEventListener("click",function(){ setMode(true); });
+  });
+  document.getElementById("backToIpo").addEventListener("click",function(){ setMode(false); });
 
-  /* ---- draggable polaroid + sticky notes ---- */
-  var zTop = 10;
-  document.querySelectorAll('.drag').forEach(function(el){
-    var startX=0, startY=0, baseX=0, baseY=0, dragging=false;
-    el.addEventListener('pointerdown', function(e){
-      dragging = true;
-      el.setPointerCapture(e.pointerId);
-      el.style.zIndex = ++zTop;
-      startX = e.clientX; startY = e.clientY;
-      baseX = parseFloat(el.dataset.dx || '0');
-      baseY = parseFloat(el.dataset.dy || '0');
-      e.preventDefault();
-    });
-    el.addEventListener('pointermove', function(e){
-      if(!dragging) return;
-      var dx = baseX + (e.clientX - startX);
-      var dy = baseY + (e.clientY - startY);
-      el.dataset.dx = dx; el.dataset.dy = dy;
-      el.style.translate = dx + 'px ' + dy + 'px';
-    });
-    function end(){ dragging = false; }
-    el.addEventListener('pointerup', end);
-    el.addEventListener('pointercancel', end);
+  /* ---------- subscribe form -> mailto ---------- */
+  document.getElementById("hireForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var company = document.getElementById("fCompany").value.trim();
+    var role = document.getElementById("fRole").value;
+    var msg = document.getElementById("fMsg").value.trim();
+    var err = document.getElementById("formMsg");
+    if (!name || !company){
+      err.textContent = "Please add your name and company/team — an allotment needs a name on it.";
+      err.style.display = "block";
+      document.getElementById(!name ? "fName" : "fCompany").focus();
+      return;
+    }
+    err.style.display = "none";
+    var subject = "Allotment request — " + role + " at " + company;
+    var body = "Hi Vivek,\n\nI'm " + name + " from " + company + ".\n" +
+      "We're hiring for: " + role + "\n\n" +
+      (msg ? msg + "\n\n" : "") +
+      "I found you through your VIVEK LTD IPO portfolio and would like to talk.\n\n— " + name;
+    window.location.href = "mailto:vivekviroja3@gmail.com?subject=" +
+      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   });
 })();
 </script>
