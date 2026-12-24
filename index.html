@@ -193,10 +193,12 @@ section.block{padding:58px 0 6px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .filter-btn{border:1px solid var(--line2);background:var(--panel);color:var(--muted);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px}
 .filter-btn[aria-pressed="true"]{background:var(--ink);color:#0a0f16;border-color:var(--ink)}
-.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj-grid.filtered{grid-template-columns:minmax(0,600px)}
+@media (max-width:1020px){.proj-grid{grid-template-columns:1fr}.proj-grid.filtered{grid-template-columns:1fr}}
 .proj{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
 .proj[hidden]{display:none}
-.proj-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:6px}
+.proj-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:6px;flex-wrap:wrap}
 .proj .q{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
 .proj h3{font-size:23px;margin:2px 0 8px;line-height:1.2}
 .proj .headline{color:var(--muted);font-size:15px;margin:0 0 16px}
@@ -442,7 +444,7 @@ footer a:hover{color:var(--green)}
         <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> IPO open · Subscription live · <span id="istClock">--:--:-- IST</span> <span class="market-status" id="marketStatus">Checking market…</span></p>
         <h1>VIVEK <span class="ltd">LTD</span></h1>
         <p class="hero-sub">One developer. Three sectors. <em>Now open for hiring.</em></p>
-        <p class="hero-copy">Vivek Viroja is going public — as a portfolio. He builds <strong style="color:var(--ink)">AI systems that understand language, Python/FastAPI backends that hold up, and Unreal Engine worlds you can step into</strong> — packaged like an IPO prospectus: growth chart, quarterly results, asset allocation, risk factors and all. Tell the page what you're hiring for below and it re-orders itself around your role.</p>
+        <p class="hero-copy">Vivek Viroja is going public — as a portfolio. He builds <strong style="color:var(--ink)">AI systems that understand language, Python/FastAPI backends that hold up, and Unreal Engine cinematics staged frame by frame</strong> — packaged like an IPO prospectus: growth chart, quarterly results, asset allocation, risk factors and all. Tell the page what you're hiring for below and it re-orders itself around your role.</p>
         <div class="role-pills" aria-label="Roles sought">
           <span><b>AI Engineer</b> · NLP · LLMs · ML APIs</span>
           <span><b>Backend Developer</b> · Python · FastAPI</span>
@@ -467,8 +469,8 @@ footer a:hover{color:var(--green)}
           </div>
           <div class="stat">
             <small>Products in portfolio</small>
-            <div class="val">4</div>
-            <div class="chg" style="color:var(--muted)">3 built · 1 in development</div>
+            <div class="val">3</div>
+            <div class="chg" style="color:var(--muted)">one per sector · all built</div>
           </div>
         </div>
       </div>
@@ -525,12 +527,12 @@ footer a:hover{color:var(--green)}
       <div class="role-grid" role="group" aria-label="Choose the role you are hiring for">
         <button type="button" class="role-btn" data-role="ai" aria-pressed="false"><span class="ric" aria-hidden="true">🧠</span><b>AI Engineer</b><span>NLP, LLMs and ML systems that ship as products, not notebooks.</span></button>
         <button type="button" class="role-btn" data-role="backend" aria-pressed="false"><span class="ric" aria-hidden="true">⚙️</span><b>Backend Developer</b><span>Python &amp; FastAPI services, clean APIs, product backends.</span></button>
-        <button type="button" class="role-btn" data-role="game" aria-pressed="false"><span class="ric" aria-hidden="true">🎮</span><b>Game Developer</b><span>Unreal Engine 5 worlds, cinematics and simulation systems.</span></button>
+        <button type="button" class="role-btn" data-role="game" aria-pressed="false"><span class="ric" aria-hidden="true">🎮</span><b>Game Developer</b><span>Unreal Engine 5 cinematics, lighting and worldbuilding.</span></button>
         <button type="button" class="role-btn" data-role="explore" aria-pressed="true"><span class="ric" aria-hidden="true">🔭</span><b>Just exploring</b><span>The full prospectus, unfiltered — all three sectors.</span></button>
       </div>
       <div class="role-pitch" id="rolePitch" aria-live="polite">
         <h3 id="rolePitchTitle">The full picture: one developer, three sectors</h3>
-        <p id="rolePitchText">Penny (product), the chat translation library (AI), a UE5 cinematic and Armaments Tycoon in development — the diversification story in one scroll. Pick a role above and the strongest evidence for that mandate moves to the front.</p>
+        <p id="rolePitchText">Penny (product), the chat translation library (AI) and a UE5 cinematic — three sectors, three finished pieces, the diversification story in one scroll. Pick a role above and the strongest evidence for that mandate moves to the front.</p>
         <div class="tags" id="rolePitchTags"><span class="tag">AI / ML</span><span class="tag">Python · FastAPI</span><span class="tag">Unreal Engine 5</span><span class="tag">React · TypeScript</span></div>
       </div>
     </div>
@@ -543,7 +545,7 @@ footer a:hover{color:var(--green)}
         <div>
           <p class="sec-kicker">Market performance</p>
           <h2>The growth chart</h2>
-          <p class="lede">A fictional “skill index” plotted over real milestones — diploma to B.Tech, first APIs to Unreal worlds. Hover or tap a point; switch the range.</p>
+          <p class="lede">A fictional “skill index” plotted over real milestones — diploma to B.Tech, first APIs to a UE5 cinematic. Hover or tap a point; switch the range.</p>
         </div>
         <div class="range-btns" role="group" aria-label="Chart range">
           <button type="button" id="range1y" aria-pressed="false">1Y</button>
@@ -588,8 +590,8 @@ footer a:hover{color:var(--green)}
         <div class="panel panel-pad">
           <div class="alloc-flex">
             <div class="donut-box">
-              <svg viewBox="0 0 210 210" id="donutSvg" role="img" aria-label="Donut chart: AI and ML 38 percent, Backend 34 percent, Game development 28 percent of focus"></svg>
-              <div class="donut-center"><b id="donutPct">38%</b><span id="donutName">AI / ML</span></div>
+              <svg viewBox="0 0 210 210" id="donutSvg" role="img" aria-label="Donut chart: AI and ML 40 percent, Backend 36 percent, Game development 24 percent of focus"></svg>
+              <div class="donut-center"><b id="donutPct">40%</b><span id="donutName">AI / ML</span></div>
             </div>
             <div class="alloc-list" id="allocList"></div>
           </div>
@@ -602,7 +604,7 @@ footer a:hover{color:var(--green)}
           <div class="rating-row" data-skill="python"><div class="who"><b>Python &amp; FastAPI</b><span>The core holding — APIs, automation, AI backends</span></div><span class="verdict v-strong">STRONG BUY</span></div>
           <div class="rating-row" data-skill="ml"><div class="who"><b>ML · NLP · LLMs</b><span>Translation library shipped; Google Cloud ML APIs certified</span></div><span class="verdict v-buy">BUY</span></div>
           <div class="rating-row" data-skill="react"><div class="who"><b>React &amp; TypeScript</b><span>Penny expense app, built end-to-end with Firebase</span></div><span class="verdict v-buy">BUY</span></div>
-          <div class="rating-row" data-skill="ue5"><div class="who"><b>Unreal Engine 5</b><span>Cinematic shipped; a full simulator in development</span></div><span class="verdict v-acc">ACCUMULATE</span></div>
+          <div class="rating-row" data-skill="ue5"><div class="who"><b>Unreal Engine 5</b><span>Sci-Fi Troop Assembly cinematic — lighting &amp; camera craft</span></div><span class="verdict v-buy">BUY</span></div>
           <p class="analyst-note" id="analystNote"><b>Analyst note:</b> diversified across AI, backend and games — pick your hiring mandate above and this desk re-ranks the holdings for that role.</p>
           <p class="panel-note">* Ratings by the VIVEK LTD research desk of one. Playful, but the projects behind them are real — see results below.</p>
         </div>
@@ -617,7 +619,7 @@ footer a:hover{color:var(--green)}
         <div>
           <p class="sec-kicker">Quarterly results &amp; product launches</p>
           <h2>The results are in</h2>
-          <p class="lede">Four product lines, reported like earnings. Filter by sector, expand any card for the full disclosure.</p>
+          <p class="lede">Three product lines, one per sector, reported like earnings. Filter by sector, expand any card for the full disclosure.</p>
         </div>
         <div class="filters" role="group" aria-label="Filter projects by sector">
           <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All sectors</button>
@@ -697,28 +699,6 @@ footer a:hover{color:var(--green)}
           </div>
         </article>
 
-        <article class="proj" data-sector="game" data-proj="tycoon">
-          <div class="proj-top"><span class="q">Upcoming launch · Simulator</span><span class="best-badge">★ BEST FIT FOR YOUR ROLE</span><span class="badge badge-amber">IN DEVELOPMENT</span></div>
-          <h3>Armaments Tycoon</h3>
-          <p class="headline">A first-person industrial simulator: run a defense contractor from parts production and QC to ports, convoys and army tenders.</p>
-          <div class="metrics">
-            <div class="metric"><small>Engine</small><b>Unreal 5</b></div>
-            <div class="metric"><small>Stage</small><b>Design / build</b></div>
-            <div class="metric"><small>Signal</small><b>Systems ambition</b></div>
-          </div>
-          <div class="tags"><span class="tag">Unreal Engine 5</span><span class="tag">Simulation</span><span class="tag">Game design</span><span class="tag">Economy systems</span></div>
-          <div class="proj-detail" id="d-tycoon">
-            <h4>The problem</h4><p>Simulator fans love hands-on systems — running a factory, a station, a business. Nobody has built that loop for the full lifecycle of a defense contractor.</p>
-            <h4>What he's building</h4><p>Armaments Tycoon: a first-person industrial simulator — parts production and assembly, quality control, ports and convoy delivery, and bidding on country-army tenders. Designed in a full GDD before gameplay.</p>
-            <h4>Stack</h4><p>Unreal Engine 5, simulation and economy systems design.</p>
-            <h4>What it proves / learned</h4><p>Long-horizon systems thinking: production pipelines, economy design, and scoping an ambitious game honestly — free assets only, design first, build in slices.</p>
-            <h4>Status</h4><p><b>In design / development — not yet shipped.</b> Stated plainly, because the prospectus doesn't inflate.</p>
-          </div>
-          <div class="proj-foot">
-            <span class="ticker-sym">VIVEK:TYCOON ◆ upcoming</span>
-            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="d-tycoon">Full disclosure ↓</button>
-          </div>
-        </article>
       </div>
       <p class="panel-note" style="margin-top:16px">No revenue, user or download figures are claimed for any product — because none were disclosed. The work itself is the disclosure; ask for a walkthrough.</p>
     </div>
@@ -771,8 +751,8 @@ footer a:hover{color:var(--green)}
             <p>Degree finishes in 2026, so start-date planning matters. <b>Mitigation:</b> diploma already in hand; ask him about availability directly.</p>
           </div>
           <div class="risk">
-            <h3><span class="rn">R3</span> Flagship game not yet shipped</h3>
-            <p>Armaments Tycoon is in design/development — ambition, not yet a launch. <b>Mitigation:</b> three finished pieces already prove he can ship.</p>
+            <h3><span class="rn">R3</span> Game-dev proof is a cinematic</h3>
+            <p>The UE5 evidence so far is cinematic craft — Sci-Fi Troop Assembly — rather than a shipped playable title. <b>Mitigation:</b> lighting, Sequencer and camera work transfer directly; ask him to walk through the shots.</p>
           </div>
           <div class="risk">
             <h3><span class="rn">R4</span> Asks a lot of questions</h3>
@@ -808,7 +788,7 @@ footer a:hover{color:var(--green)}
             <button type="button" class="q-chip">What's his AI experience?</button>
             <button type="button" class="q-chip">Backend skills?</button>
             <button type="button" class="q-chip">Unreal Engine work?</button>
-            <button type="button" class="q-chip">What is Armaments Tycoon?</button>
+            <button type="button" class="q-chip">Tell me about the UE5 cinematic</button>
             <button type="button" class="q-chip">Education &amp; certifications?</button>
             <button type="button" class="q-chip">Is he available to hire?</button>
             <button type="button" class="q-chip">Is this a real IPO?</button>
@@ -844,7 +824,7 @@ footer a:hover{color:var(--green)}
             </details>
             <details>
               <summary>What has he actually built?</summary>
-              <p class="ans">Penny, a React/TypeScript/Firebase expense app; a real-time chat translation library using NLP; and a UE5 sci-fi cinematic. Armaments Tycoon, a first-person industrial simulator, is in design/development.</p>
+              <p class="ans">Penny, a React/TypeScript/Firebase expense app; a real-time chat translation library using NLP; and a UE5 sci-fi cinematic — three finished pieces, one per sector.</p>
             </details>
             <details>
               <summary>What's his education?</summary>
@@ -952,7 +932,7 @@ footer a:hover{color:var(--green)}
       <button class="ghost" type="button" data-print>Prospectus view</button>
     </div>
     <p class="print-hint" id="printHint">Print view is ready — if no dialog opened, press <strong>Ctrl+P</strong> (or <strong>⌘P</strong> on Mac), or use your browser's Share → Print. Only this clean resume prints.</p>
-    <p>Developer working across AI systems, Python/FastAPI backends and Unreal Engine 5 — with shipped projects in each: a real-time NLP chat translation library, a React/TypeScript expense app, and a UE5 cinematic, plus a first-person industrial simulator in development.</p>
+    <p>Developer working across AI systems, Python/FastAPI backends and Unreal Engine 5 — with shipped projects in each: a real-time NLP chat translation library, a React/TypeScript expense app, and a UE5 cinematic.</p>
 
     <h2>Projects</h2>
     <div class="rec-item">
@@ -969,11 +949,6 @@ footer a:hover{color:var(--green)}
       <h3>Sci-Fi Troop Assembly</h3>
       <p class="meta">Unreal Engine 5 · Cinematic</p>
       <p>Real-time UE5 cinematic sequence with staged lighting, composition and camera choreography.</p>
-    </div>
-    <div class="rec-item">
-      <h3>Armaments Tycoon <span style="color:#8a6d00">(in development)</span></h3>
-      <p class="meta">Unreal Engine 5 · Simulation · Game design</p>
-      <p>First-person industrial simulator: run a defense contractor from parts production and QC through ports, convoys and army tenders.</p>
     </div>
 
     <h2>Skills</h2>
@@ -1012,7 +987,7 @@ footer a:hover{color:var(--green)}
     ["VIVEK","248.6","▲ 26.8%","up"],["PYTHON","core holding","STRONG BUY","up"],
     ["FASTAPI","APIs built","▲","up"],["NLP","translation shipped","▲","up"],
     ["REACT+TS","Penny built","▲","up"],["UE5","cinematic done","▲","up"],
-    ["TYCOON","in development","◆ upcoming","flat"],["LLM","learning curve","▲ steep","up"],
+    ["CERT","Google Cloud ML","▲","up"],["LLM","learning curve","▲ steep","up"],
     ["B.TECH","2026","on track","up"],["HIRING","subscription","OPEN","up"]
   ];
   var track = document.getElementById("tickerTrack");
@@ -1083,7 +1058,7 @@ footer a:hover{color:var(--green)}
         {x:"Mar",v:208,note:"AI/NLP work: translation library thinking, LLM experiments."},
         {x:"May",v:214,note:"Product polish: Penny's UI and data flows refined."},
         {x:"Jul",v:226,note:"Unreal Engine 5: cinematic craft and worldbuilding."},
-        {x:"Sep",v:233,note:"Armaments Tycoon: GDD, systems and economy design."},
+        {x:"Sep",v:233,note:"Cinematic polish: lighting, composition, camera choreography."},
         {x:"Nov",v:242,note:"Portfolio season: packaging the work like a product."},
         {x:"Dec",v:248.6,note:"Subscription opens. Allotment pending — your move."}
       ]
@@ -1190,15 +1165,15 @@ footer a:hover{color:var(--green)}
 
   /* ---------- allocation donut ---------- */
   var ALLOC = [
-    {name:"AI / ML", pct:38, color:"#22e58a",
+    {name:"AI / ML", pct:40, color:"#22e58a",
      detail:"<b>AI / ML — the growth engine.</b> NLP translation library shipped, Google Cloud ML APIs certified, LLM systems as the current frontier.",
      tags:["Python","NLP","Machine Learning","LLMs","ML APIs"]},
-    {name:"Backend", pct:34, color:"#38c8ff",
+    {name:"Backend", pct:36, color:"#38c8ff",
      detail:"<b>Backend — the cash cow.</b> Python and FastAPI services, clean API design, and the server side behind every product in the portfolio.",
      tags:["Python","FastAPI","REST APIs","Firebase"]},
-    {name:"Game Dev", pct:28, color:"#9d7bff",
-     detail:"<b>Game development — the moonshot.</b> UE5 cinematic shipped; Armaments Tycoon, a first-person industrial simulator, in design and development.",
-     tags:["Unreal Engine 5","Simulation","Game design","Cinematic"]}
+    {name:"Game Dev", pct:24, color:"#9d7bff",
+     detail:"<b>Game development — the visual craft.</b> Sci-Fi Troop Assembly, a UE5 cinematic staged with real-time lighting, Sequencer and camera choreography.",
+     tags:["Unreal Engine 5","Sequencer","Lighting","Cinematic"]}
   ];
   var donut = document.getElementById("donutSvg");
   var allocList = document.getElementById("allocList");
@@ -1242,6 +1217,7 @@ footer a:hover{color:var(--green)}
   /* ---------- project filters + expand ---------- */
   var filterBtns = document.querySelectorAll(".filter-btn");
   var cards = document.querySelectorAll(".proj");
+  var projGridEl = document.getElementById("projGrid");
   filterBtns.forEach(function(btn){
     btn.addEventListener("click",function(){
       filterBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
@@ -1250,6 +1226,7 @@ footer a:hover{color:var(--green)}
       cards.forEach(function(c){
         c.hidden = !(f==="all" || c.getAttribute("data-sector")===f);
       });
+      projGridEl.classList.toggle("filtered", f!=="all");
     });
   });
   document.querySelectorAll(".expand-btn").forEach(function(btn){
@@ -1428,31 +1405,31 @@ footer a:hover{color:var(--green)}
 
   /* ---------- v2: role personalisation ---------- */
   var ROLES = {
-    ai: { projects:["translate","penny","troop","tycoon"], best:["translate","penny"],
+    ai: { projects:["translate","penny","troop"], best:["translate","penny"],
       skills:["ml","python","react","ue5"], form:"AI Engineer",
       title:"For an AI Engineer mandate: language is the product",
       text:"Lead evidence: a real-time NLP chat translation library, Google Cloud ML APIs certifications, and Python/FastAPI underneath it all. Penny shows he can wrap AI in a product people actually use. The two best-fit results are now first in the results section.",
       tags:["NLP","LLMs","Machine Learning","Python","ML APIs"],
       note:"<b>Analyst note — AI mandate:</b> ML/NLP/LLMs re-ranked to the top holding. Translation library shipped, cloud ML certified — this is the growth engine of the portfolio.",
       cta:"Invest in AI — Hire Vivek →" },
-    backend: { projects:["penny","translate","tycoon","troop"], best:["penny","translate"],
+    backend: { projects:["penny","translate","troop"], best:["penny","translate"],
       skills:["python","react","ml","ue5"], form:"Backend Developer (Python / FastAPI)",
       title:"For a Backend mandate: Python, FastAPI, shipped products",
       text:"Lead evidence: Penny built end-to-end (React/TypeScript + Firebase) and an NLP library designed as reusable infrastructure. Python and FastAPI are the core holding — clean APIs, real data, finished products.",
       tags:["Python","FastAPI","REST APIs","Firebase","TypeScript"],
       note:"<b>Analyst note — Backend mandate:</b> Python &amp; FastAPI stays the core holding, React/TypeScript second — a backend developer who can also ship the front end.",
       cta:"Invest in Backend — Hire Vivek →" },
-    game: { projects:["troop","tycoon","penny","translate"], best:["troop","tycoon"],
+    game: { projects:["troop","penny","translate"], best:["troop"],
       skills:["ue5","python","ml","react"], form:"Game Developer (Unreal Engine 5)",
-      title:"For a Game Developer mandate: UE5 craft + systems ambition",
-      text:"Lead evidence: the Sci-Fi Troop Assembly cinematic (lighting, Sequencer, camera craft) and Armaments Tycoon — a first-person industrial simulator with a full GDD, in design/development. Python systems thinking comes free with the hire.",
-      tags:["Unreal Engine 5","Simulation","Game design","Cinematic","Python"],
-      note:"<b>Analyst note — Game mandate:</b> Unreal Engine 5 promoted to top holding. Cinematic shipped; the simulator is the moonshot already in development.",
+      title:"For a Game Developer mandate: UE5 cinematic craft",
+      text:"Lead evidence: Sci-Fi Troop Assembly — a UE5 cinematic staged with real-time lighting, Sequencer and camera choreography, now first in the results section. Python systems thinking and product polish come free with the hire.",
+      tags:["Unreal Engine 5","Sequencer","Lighting","Cinematic","Python"],
+      note:"<b>Analyst note — Game mandate:</b> Unreal Engine 5 promoted to top holding. Cinematic complete — visual craft, shipped.",
       cta:"Invest in Game Dev — Hire Vivek →" },
-    explore: { projects:["penny","translate","troop","tycoon"], best:[],
+    explore: { projects:["penny","translate","troop"], best:[],
       skills:["python","ml","react","ue5"], form:null,
       title:"The full picture: one developer, three sectors",
-      text:"Penny (product), the chat translation library (AI), a UE5 cinematic and Armaments Tycoon in development — the diversification story in one scroll. Pick a role above and the strongest evidence for that mandate moves to the front.",
+      text:"Penny (product), the chat translation library (AI) and a UE5 cinematic — three sectors, three finished pieces, the diversification story in one scroll. Pick a role above and the strongest evidence for that mandate moves to the front.",
       tags:["AI / ML","Python · FastAPI","Unreal Engine 5","React · TypeScript"],
       note:"<b>Analyst note:</b> diversified across AI, backend and games — pick your hiring mandate above and this desk re-ranks the holdings for that role.",
       cta:"Invest = Hire Vivek →" }
@@ -1511,17 +1488,16 @@ footer a:hover{color:var(--green)}
   var ANSWERS = [
     {k:["penny","expense"], a:"Penny is Vivek's expense app — React + TypeScript with Firebase, built end-to-end as a complete product that turns everyday spending into a clear, glanceable picture. It's the 'product launch' in the results section; expand its Full disclosure for the case study."},
     {k:["translat","nlp","chat","language"], a:"The Real-time Chat Translation Library is an NLP layer that translates chat messages as they flow, designed to drop into a messaging product. Built in Python with ML APIs — applied AI shipped as reusable infrastructure, not a notebook demo."},
-    {k:["tycoon","armament","simulator"], a:"Armaments Tycoon is Vivek's flagship game in design/development: a first-person industrial simulator where you run a defense contractor — parts production, assembly, QC, ports, convoys and bidding on country-army tenders. Honest status: not yet shipped; the GDD and systems design come first."},
-    {k:["unreal","ue5","game","cinematic","troop"], a:"In Unreal Engine 5, Vivek has completed Sci-Fi Troop Assembly, a real-time cinematic with staged lighting and camera choreography. Armaments Tycoon, a first-person industrial simulator, is in design/development. UE5 is rated 'Accumulate' on the analyst desk — shipped craft, bigger launch coming."},
-    {k:["built","project","portfolio","work","ship"], a:"Four product lines: 1) Penny — React/TypeScript/Firebase expense app (shipped). 2) Real-time Chat Translation Library — Python/NLP (library built). 3) Sci-Fi Troop Assembly — UE5 cinematic (complete). 4) Armaments Tycoon — UE5 industrial simulator (in development). Scroll to 'The results are in' and expand any Full disclosure."},
-    {k:["ai","ml","machine learning","llm","artificial"], a:"AI is the largest allocation (38% of focus): an NLP translation library shipped, Google Cloud ML APIs certifications, and LLM systems as the current frontier — all on a Python/FastAPI base. Pick 'AI Engineer' in the role selector above and the page re-ranks itself around that evidence."},
+    {k:["unreal","ue5","game","cinematic","troop"], a:"In Unreal Engine 5, Vivek has completed Sci-Fi Troop Assembly, a real-time cinematic with staged lighting, Sequencer work and camera choreography. UE5 is rated 'Buy' on the analyst desk — shipped visual craft, and the lead evidence for a game-dev mandate."},
+    {k:["built","project","portfolio","work","ship"], a:"Three product lines, one per sector: 1) Penny — React/TypeScript/Firebase expense app (shipped). 2) Real-time Chat Translation Library — Python/NLP (library built). 3) Sci-Fi Troop Assembly — UE5 cinematic (complete). Scroll to 'The results are in' and expand any Full disclosure."},
+    {k:["ai","ml","machine learning","llm","artificial"], a:"AI is the largest allocation (40% of focus): an NLP translation library shipped, Google Cloud ML APIs certifications, and LLM systems as the current frontier — all on a Python/FastAPI base. Pick 'AI Engineer' in the role selector above and the page re-ranks itself around that evidence."},
     {k:["backend","fastapi","api","server","python"], a:"Backend is the core holding: Python and FastAPI services, clean API design, Firebase where it fits, and React/TypeScript to ship the front end too — Penny proves the full loop end-to-end."},
-    {k:["skill","stack","tech","know"], a:"Core stack: Python, FastAPI, Machine Learning, NLP, LLMs, React, TypeScript, Firebase and Unreal Engine 5. The asset-allocation donut above shows the focus split: AI/ML 38%, Backend 34%, Game Dev 28% (a metaphor for focus, not a measurement)."},
+    {k:["skill","stack","tech","know"], a:"Core stack: Python, FastAPI, Machine Learning, NLP, LLMs, React, TypeScript, Firebase and Unreal Engine 5. The asset-allocation donut above shows the focus split: AI/ML 40%, Backend 36%, Game Dev 24% (a metaphor for focus, not a measurement)."},
     {k:["education","degree","diploma","college","university","certif","study","b.tech","btech"], a:"Diploma in Computer Science, Atmiya/GTU (2020–2023), then a D2D B.Tech in CSE at Parul University (2023–2026). Plus Google Cloud certifications in ML APIs. All filed under 'Compliance & risk factors'."},
     {k:["hire","available","availab","job","role","apply","subscribe","contact","email","reach","interview"], a:"Subscription is open: Vivek is looking for AI Engineer, Backend Developer (Python/FastAPI) or Game Developer (UE5) roles. Fastest route — email vivekviroja3@gmail.com, or use the 'Apply for allotment' form below, which composes that email for you. LinkedIn and GitHub links are in the footer."},
     {k:["real ipo","real","share","stock","invest","buy","price","money","return"], a:"Straight answer: no, this is not a real IPO. VIVEK LTD is fictional, there are no shares and no returns — every price and rating here is a metaphor for skills and projects. The only real offer is a developer looking for his next team."},
     {k:["experience","years","fresher","senior","junior"], a:"Vivek is early-career — that's risk factor R1, stated openly in the prospectus. The mitigation: current-stack skills across AI, backend and UE5, three finished pieces of work, and a B.Tech completing in 2026 on top of a completed diploma."},
-    {k:["who","vivek","about","himself"], a:"Vivek Viroja is a developer across three sectors — AI systems, Python/FastAPI backends and Unreal Engine 5 worlds. This whole page is his prospectus: growth chart, results, filings and risk factors included."},
+    {k:["who","vivek","about","himself"], a:"Vivek Viroja is a developer across three sectors — AI systems, Python/FastAPI backends and Unreal Engine 5 craft. This whole page is his prospectus: growth chart, results, filings and risk factors included."},
     {k:["resume","cv","print","pdf"], a:"Tap 'Recruiter Mode · 30 sec' at the top for the plain resume, or 'Prospectus view' — then Ctrl/Cmd+P prints only that clean one-page resume, ready to save as PDF."},
     {k:["hello","hi","hey"], a:"Hello, investor. Ask me about Vivek's projects, skills, education or availability — or tap one of the suggested questions. (Scripted desk, honest answers.)"}
   ];
