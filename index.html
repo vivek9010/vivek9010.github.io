@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="VIVEK LTD — a fictional IPO-style portfolio for Vivek Viroja, AI / Backend / Game developer. Invest means hire." />
-<link rel="icon" href="data:," />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1a12'/%3E%3Cpath d='M14 16 L28 48 L36 30 L42 38 L52 18' fill='none' stroke='%2322e58a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="VIVEK LTD — IPO Portfolio · Vivek Viroja" />
+<meta property="og:description" content="A fictional IPO-style portfolio for Vivek Viroja — AI, backend and Unreal Engine developer. Invest means hire." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="VIVEK LTD — IPO Portfolio" />
+<meta name="twitter:description" content="One developer. Three sectors. Now open for hiring — AI · Backend · Game Dev." />
+<meta name="theme-color" content="#06090d" />
 <title>VIVEK LTD — IPO Portfolio · Vivek Viroja</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,8 +45,8 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .mono{font-family:var(--mono)}
-.skip{position:absolute;left:-999px;top:0;background:var(--green);color:#04140b;padding:10px 16px;z-index:99;font-weight:700}
-.skip:focus{left:12px;top:12px}
+.skip{position:absolute;left:2px;top:2px;width:2px;height:2px;overflow:hidden;white-space:nowrap;background:var(--green);color:#04140b;z-index:99;font-weight:700}
+.skip:focus{left:12px;top:12px;width:auto;height:auto;padding:10px 16px}
 
 /* ---------- ticker tape ---------- */
 .ticker{background:#04070a;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
@@ -273,6 +280,111 @@ footer a:hover{color:var(--green)}
 .rec-skills span{border:1px solid #c6d0dc;background:#fff;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600}
 [hidden]{display:none!important}
 
+
+/* ---------- v2 improvements ---------- */
+.hero{position:relative}
+#candleCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.34;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 98%);mask-image:linear-gradient(180deg,#000 55%,transparent 98%)}
+.hero-grid,.disclaimer{position:relative;z-index:1}
+.market-status{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;padding:4px 10px;border-radius:999px;border:1px solid #1f5c3d;background:var(--green-dim);color:var(--green);text-transform:uppercase}
+.market-status.closed{border-color:#5c4510;background:#2b1f05;color:var(--amber)}
+.role-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.role-pills span{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);background:rgba(13,20,30,.8);color:var(--muted);border-radius:999px;padding:6px 12px}
+.role-pills b{color:var(--ink)}
+.meter{padding:16px 20px 20px;border-top:1px dashed var(--line2)}
+.meter-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.meter-head b{font-size:20px;color:var(--green);letter-spacing:0}
+.meter-bar{height:12px;border-radius:999px;background:#070c12;border:1px solid var(--line);overflow:hidden;margin:10px 0 8px}
+.meter-fill{height:100%;width:12%;border-radius:999px;background:linear-gradient(90deg,#0d7a4a,var(--green));transition:width .7s cubic-bezier(.2,.9,.3,1)}
+.meter p{margin:0;font-size:12.5px;color:var(--faint)}
+.meter .sub-price{font-family:var(--mono);color:var(--ink);font-weight:700}
+.role-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.role-btn{text-align:left;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--ink)}
+.role-btn:hover{border-color:var(--line2)}
+.role-btn[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset}
+.role-btn .ric{font-size:24px;display:block;margin-bottom:8px}
+.role-btn b{display:block;font-size:16.5px;line-height:1.25}
+.role-btn span{color:var(--muted);font-size:13.5px;display:block;margin-top:5px;line-height:1.45}
+.role-pitch{margin-top:16px;border:1px solid #1f5c3d;background:linear-gradient(90deg,rgba(34,229,138,.10),rgba(34,229,138,.02));border-radius:14px;padding:18px 20px}
+.role-pitch h3{margin:0 0 5px;font-size:19px}
+.role-pitch p{margin:0;color:var(--muted);font-size:15px;max-width:75ch}
+.role-pitch .tags{margin-top:12px}
+.proj.best-fit{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset,0 14px 34px rgba(0,0,0,.35)}
+.best-badge{display:none;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.07em;color:#04140b;background:var(--green);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.proj.best-fit .best-badge{display:inline-block}
+.proj-detail h4{margin:14px 0 4px;font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}
+.proj-detail h4:first-child{margin-top:0}
+.rating-row{border-radius:10px;padding-left:10px;padding-right:10px;transition:background .2s}
+.rating-row.top-pick{background:rgba(34,229,138,.08);box-shadow:0 0 0 1px #1f5c3d inset}
+.analyst-note{margin:16px 0 0;border-top:1px dashed var(--line2);padding-top:14px;color:var(--muted);font-size:14.5px}
+.analyst-note b{color:var(--green)}
+.timeline{display:grid;grid-template-columns:repeat(7,1fr);gap:0;padding:4px 22px 20px}
+.tl-item{position:relative;text-align:left;background:transparent;border:0;color:var(--muted);padding:22px 10px 4px 0;font-size:12.5px;line-height:1.4;min-height:44px}
+.tl-item::before{content:"";position:absolute;top:8px;left:0;right:0;height:2px;background:var(--line2)}
+.tl-item::after{content:"";position:absolute;top:3px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--green)}
+.tl-item b{display:block;font-family:var(--mono);color:var(--ink);font-size:13px;margin-bottom:3px}
+.tl-item:hover,.tl-item:focus-visible{color:var(--ink)}
+.chat-panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;overflow:hidden}
+.chat-side{padding:24px;border-right:1px solid var(--line);background:linear-gradient(170deg,var(--panel2),var(--panel))}
+.chat-side h3{margin:0 0 8px;font-size:21px}
+.chat-side p{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+.q-chips{display:flex;flex-wrap:wrap;gap:8px}
+.q-chip{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:600;min-height:40px}
+.q-chip:hover{border-color:var(--green);color:var(--green)}
+.chat-main{display:flex;flex-direction:column;min-height:420px}
+.chat-log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;max-height:460px}
+.msg{max-width:86%;padding:12px 15px;border-radius:14px;font-size:14.5px;line-height:1.55;white-space:pre-line}
+.msg.bot{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.user{align-self:flex-end;background:var(--green);color:#04140b;font-weight:600;border-bottom-right-radius:4px}
+.msg .who{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-bottom:4px}
+.chat-form{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;background:#070c12;border:1px solid var(--line2);border-radius:11px;color:var(--ink);font-family:var(--font);font-size:15px;padding:12px 14px;min-height:48px}
+.chat-form input:focus{outline:2px solid var(--green);outline-offset:1px}
+.toast-wrap{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;display:flex;flex-direction:column;gap:10px;max-width:min(340px,calc(100vw - 32px))}
+.toast{background:#0b1a12;border:1px solid #1f5c3d;color:var(--ink);border-radius:13px;padding:13px 16px;font-size:14px;box-shadow:0 16px 40px rgba(0,0,0,.55);animation:toastIn .3s ease}
+.toast b{color:var(--green);font-family:var(--mono);font-size:12px;letter-spacing:.08em;display:block;margin-bottom:2px}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sticky-cta{display:none;transform:translateY(110%);transition:transform .35s ease}
+.sticky-cta.show{transform:none}
+.rec-actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 4px}
+.rec-actions a,.rec-actions button{display:inline-flex;align-items:center;border-radius:10px;padding:11px 17px;font-weight:700;font-size:14.5px;text-decoration:none;border:1px solid #141a22;min-height:44px}
+.rec-actions .primary{background:#0b7a44;border-color:#0b7a44;color:#fff}
+.rec-actions .ghost{background:#fff;color:#141a22}
+.print-hint{display:none;background:#fff7e0;border:1px solid #e3c878;color:#5c4a08;border-radius:10px;padding:12px 16px;font-size:14px;margin:18px 0 0}
+.print-hint.show{display:block}
+@media (max-width:920px){
+  .role-grid{grid-template-columns:1fr 1fr}
+  .chat-panel{grid-template-columns:1fr}
+  .chat-side{border-right:0;border-bottom:1px solid var(--line)}
+  .timeline{grid-template-columns:1fr 1fr;padding-bottom:8px}
+  .tl-item{padding-top:18px}
+}
+@media (max-width:720px){
+  body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;gap:12px;align-items:center;
+    background:rgba(6,10,14,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line2);
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sticky-cta .sc-meta{font-family:var(--mono);font-size:11px;color:var(--faint);line-height:1.35;flex:none}
+  .sticky-cta .sc-meta b{display:block;color:var(--green);font-size:16px}
+  .sticky-cta a{flex:1;text-align:center;background:var(--green);color:#04140b;font-weight:800;text-decoration:none;border-radius:11px;padding:14px 10px;font-size:15.5px;min-height:48px}
+  .toast-wrap{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media (max-width:560px){
+  .role-grid{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr}
+  .chat-form{flex-direction:column}
+  .chat-form button{width:100%}
+  .msg{max-width:94%}
+}
+@media print{
+  body{background:#fff!important;padding:0!important}
+  .ticker,.topbar,#ipoView,.sticky-cta,.toast-wrap,.rec-bar,.rec-actions,.print-hint{display:none!important}
+  #recruiterView{display:block!important;min-height:auto}
+  .rec-wrap{padding:12px 4px;max-width:none}
+  .rec-wrap a{color:#141a22;text-decoration:none}
+  @page{margin:16mm}
+}
+
 @media (max-width:920px){
   .hero-grid,.two-col{grid-template-columns:1fr}
   .proj-grid{grid-template-columns:1fr}
@@ -303,6 +415,7 @@ footer a:hover{color:var(--green)}
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
 
 <header class="topbar">
@@ -313,7 +426,7 @@ footer a:hover{color:var(--green)}
     </a>
     <nav class="navlinks" aria-label="Sections">
       <a href="#chart">Growth</a><a href="#projects">Results</a><a href="#allocation">Assets</a>
-      <a href="#compliance">Filings</a><a href="#faq">FAQ</a>
+      <a href="#compliance">Filings</a><a href="#analyst-qa">Analyst Q&amp;A</a><a href="#faq">FAQ</a>
     </nav>
     <button class="btn btn-amber btn-sm" type="button" data-recruiter>Recruiter Mode · 30 sec</button>
   </div>
@@ -323,16 +436,23 @@ footer a:hover{color:var(--green)}
 <div id="ipoView">
   <!-- HERO -->
   <div class="wrap hero" id="top">
+    <canvas id="candleCanvas" aria-hidden="true"></canvas>
     <div class="hero-grid">
       <div>
-        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> IPO open · Subscription live · <span id="istClock">--:--:-- IST</span></p>
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> IPO open · Subscription live · <span id="istClock">--:--:-- IST</span> <span class="market-status" id="marketStatus">Checking market…</span></p>
         <h1>VIVEK <span class="ltd">LTD</span></h1>
         <p class="hero-sub">One developer. Three sectors. <em>Now open for hiring.</em></p>
-        <p class="hero-copy">Vivek Viroja is going public — as a portfolio. AI systems, backend APIs and Unreal Engine worlds, packaged like an IPO prospectus: growth chart, quarterly results, asset allocation, risk factors and all. Read the prospectus, check the numbers (the playful ones), then place your order.</p>
+        <p class="hero-copy">Vivek Viroja is going public — as a portfolio. He builds <strong style="color:var(--ink)">AI systems that understand language, Python/FastAPI backends that hold up, and Unreal Engine worlds you can step into</strong> — packaged like an IPO prospectus: growth chart, quarterly results, asset allocation, risk factors and all. Tell the page what you're hiring for below and it re-orders itself around your role.</p>
+        <div class="role-pills" aria-label="Roles sought">
+          <span><b>AI Engineer</b> · NLP · LLMs · ML APIs</span>
+          <span><b>Backend Developer</b> · Python · FastAPI</span>
+          <span><b>Game Developer</b> · Unreal Engine 5</span>
+        </div>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#subscribe">Invest = Hire Vivek →</a>
+          <a class="btn btn-primary" id="heroCta" href="#subscribe">Invest = Hire Vivek →</a>
           <a class="btn" href="#projects">Read the results</a>
           <button class="btn" type="button" data-recruiter>Plain resume instead</button>
+          <button class="btn" type="button" data-print>Prospectus view</button>
         </div>
         <div class="price-row" aria-label="Fictional market snapshot">
           <div class="stat">
@@ -378,6 +498,11 @@ footer a:hover{color:var(--green)}
           </div>
           <p class="cd-note">The bell is theatre. The subscription window is real: it closes when the right team hires him.</p>
         </div>
+        <div class="meter" aria-label="Fictional subscription meter">
+          <div class="meter-head"><span>Subscription meter*</span><b id="subPct">12%</b></div>
+          <div class="meter-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12" id="subBar" aria-label="Fictional subscription level"><div class="meter-fill" id="subFill"></div></div>
+          <p>Explore the prospectus and watch it fill. Fictional share price*: <span class="sub-price" id="subPrice">₹248.6</span> — it moves as you read. *Pure theatre, not a security.</p>
+        </div>
       </aside>
     </div>
 
@@ -386,6 +511,30 @@ footer a:hover{color:var(--green)}
       <p><strong>Playful disclaimer:</strong> VIVEK LTD is a fictional company and this is a portfolio, not a security. There are no shares, no returns and nothing to buy — every price, index, rating and allocation on this page is a metaphor for skills and projects. The only real offer here is a developer looking for his next team.</p>
     </div>
   </div>
+
+  <!-- ROLE SELECTOR -->
+  <section class="block" id="role-picker" style="padding-top:44px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker">Investor profiling</p>
+          <h2>What are you hiring for?</h2>
+          <p class="lede">Pick a mandate and the prospectus re-orders itself — best-fit projects first, skills re-ranked, analyst note rewritten for your role.</p>
+        </div>
+      </div>
+      <div class="role-grid" role="group" aria-label="Choose the role you are hiring for">
+        <button type="button" class="role-btn" data-role="ai" aria-pressed="false"><span class="ric" aria-hidden="true">🧠</span><b>AI Engineer</b><span>NLP, LLMs and ML systems that ship as products, not notebooks.</span></button>
+        <button type="button" class="role-btn" data-role="backend" aria-pressed="false"><span class="ric" aria-hidden="true">⚙️</span><b>Backend Developer</b><span>Python &amp; FastAPI services, clean APIs, product backends.</span></button>
+        <button type="button" class="role-btn" data-role="game" aria-pressed="false"><span class="ric" aria-hidden="true">🎮</span><b>Game Developer</b><span>Unreal Engine 5 worlds, cinematics and simulation systems.</span></button>
+        <button type="button" class="role-btn" data-role="explore" aria-pressed="true"><span class="ric" aria-hidden="true">🔭</span><b>Just exploring</b><span>The full prospectus, unfiltered — all three sectors.</span></button>
+      </div>
+      <div class="role-pitch" id="rolePitch" aria-live="polite">
+        <h3 id="rolePitchTitle">The full picture: one developer, three sectors</h3>
+        <p id="rolePitchText">Penny (product), the chat translation library (AI), a UE5 cinematic and Armaments Tycoon in development — the diversification story in one scroll. Pick a role above and the strongest evidence for that mandate moves to the front.</p>
+        <div class="tags" id="rolePitchTags"><span class="tag">AI / ML</span><span class="tag">Python · FastAPI</span><span class="tag">Unreal Engine 5</span><span class="tag">React · TypeScript</span></div>
+      </div>
+    </div>
+  </section>
 
   <!-- CHART -->
   <section class="block" id="chart">
@@ -407,6 +556,16 @@ footer a:hover{color:var(--green)}
           <div class="chart-tip" id="chartTip" aria-hidden="true"></div>
         </div>
         <div class="milestone-chips" id="milestoneChips" aria-label="Chart milestones"></div>
+        
+        <div class="timeline" aria-label="Growth timeline milestones">
+          <button type="button" class="tl-item" data-point="0"><b>2020</b>Diploma in CSE begins — Atmiya / GTU</button>
+          <button type="button" class="tl-item" data-point="1"><b>2021</b>CS foundations, first builds</button>
+          <button type="button" class="tl-item" data-point="2"><b>2022</b>Projects over theory, every semester</button>
+          <button type="button" class="tl-item" data-point="3"><b>2023</b>Diploma done · B.Tech (D2D) begins, Parul University</button>
+          <button type="button" class="tl-item" data-point="4"><b>2024</b>Python, FastAPI &amp; ML become the core stack</button>
+          <button type="button" class="tl-item" data-point="5"><b>2025</b>Penny, NLP translation &amp; UE5 cinematic ship · Google Cloud ML APIs certified</button>
+          <button type="button" class="tl-item" data-point="6"><b>2026</b>B.Tech completing · IPO opens — ready to list with a team</button>
+        </div>
         <div class="chart-foot">
           <span>* SKILL INDEX — FICTIONAL METAPHOR, NOT A FINANCIAL METRIC</span>
           <span id="chartRangeLabel">RANGE: 2020 → 2026</span>
@@ -440,10 +599,11 @@ footer a:hover{color:var(--green)}
 
         <div class="panel panel-pad">
           <p class="sec-kicker" style="margin-bottom:4px">Analyst ratings*</p>
-          <div class="rating-row"><div class="who"><b>Python &amp; FastAPI</b><span>The core holding — APIs, automation, AI backends</span></div><span class="verdict v-strong">STRONG BUY</span></div>
-          <div class="rating-row"><div class="who"><b>ML · NLP · LLMs</b><span>Translation library shipped; Google Cloud ML APIs certified</span></div><span class="verdict v-buy">BUY</span></div>
-          <div class="rating-row"><div class="who"><b>React &amp; TypeScript</b><span>Penny expense app, built end-to-end with Firebase</span></div><span class="verdict v-buy">BUY</span></div>
-          <div class="rating-row"><div class="who"><b>Unreal Engine 5</b><span>Cinematic shipped; a full simulator in development</span></div><span class="verdict v-acc">ACCUMULATE</span></div>
+          <div class="rating-row" data-skill="python"><div class="who"><b>Python &amp; FastAPI</b><span>The core holding — APIs, automation, AI backends</span></div><span class="verdict v-strong">STRONG BUY</span></div>
+          <div class="rating-row" data-skill="ml"><div class="who"><b>ML · NLP · LLMs</b><span>Translation library shipped; Google Cloud ML APIs certified</span></div><span class="verdict v-buy">BUY</span></div>
+          <div class="rating-row" data-skill="react"><div class="who"><b>React &amp; TypeScript</b><span>Penny expense app, built end-to-end with Firebase</span></div><span class="verdict v-buy">BUY</span></div>
+          <div class="rating-row" data-skill="ue5"><div class="who"><b>Unreal Engine 5</b><span>Cinematic shipped; a full simulator in development</span></div><span class="verdict v-acc">ACCUMULATE</span></div>
+          <p class="analyst-note" id="analystNote"><b>Analyst note:</b> diversified across AI, backend and games — pick your hiring mandate above and this desk re-ranks the holdings for that role.</p>
           <p class="panel-note">* Ratings by the VIVEK LTD research desk of one. Playful, but the projects behind them are real — see results below.</p>
         </div>
       </div>
@@ -468,8 +628,8 @@ footer a:hover{color:var(--green)}
       </div>
 
       <div class="proj-grid" id="projGrid">
-        <article class="proj" data-sector="product">
-          <div class="proj-top"><span class="q">Product launch · Fintech</span><span class="badge badge-open">SHIPPED</span></div>
+        <article class="proj" data-sector="product" data-proj="penny">
+          <div class="proj-top"><span class="q">Product launch · Fintech</span><span class="best-badge">★ BEST FIT FOR YOUR ROLE</span><span class="badge badge-open">SHIPPED</span></div>
           <h3>Penny — Expense App</h3>
           <p class="headline">A personal expense tracker that turns everyday spending into a clear, glanceable picture.</p>
           <div class="metrics">
@@ -479,8 +639,11 @@ footer a:hover{color:var(--green)}
           </div>
           <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Firebase</span><span class="tag">Product UI</span></div>
           <div class="proj-detail" id="d-penny">
-            <p><b>What it is:</b> Penny helps a user record expenses and actually understand where the money goes — built as a complete product, not a tutorial clone.</p>
-            <p><b>What it proves:</b> frontend craft with React + TypeScript, real data handling with Firebase, and product thinking about the person on the other side of the screen.</p>
+            <h4>The problem</h4><p>Most people can't say where their money actually went last month. Expense apps often bury the answer under clutter — the record exists, the understanding doesn't.</p>
+            <h4>What he built</h4><p>Penny, a personal expense app that turns everyday spending into a clear, glanceable picture — designed and built end-to-end as a complete product, not a tutorial clone.</p>
+            <h4>Stack</h4><p>React and TypeScript on the front end, Firebase for data and backend services.</p>
+            <h4>What it proves / learned</h4><p>Frontend craft with typed components, real data handling, and product thinking about the person on the other side of the screen — including the discipline of finishing and polishing, not just starting.</p>
+            <h4>Status</h4><p><b>Shipped.</b> Ask Vivek for a walkthrough of the product decisions behind it.</p>
           </div>
           <div class="proj-foot">
             <span class="ticker-sym">VIVEK:PENNY ▲</span>
@@ -488,8 +651,8 @@ footer a:hover{color:var(--green)}
           </div>
         </article>
 
-        <article class="proj" data-sector="ai">
-          <div class="proj-top"><span class="q">Quarterly result · AI / NLP</span><span class="badge badge-cyan">LIBRARY</span></div>
+        <article class="proj" data-sector="ai" data-proj="translate">
+          <div class="proj-top"><span class="q">Quarterly result · AI / NLP</span><span class="best-badge">★ BEST FIT FOR YOUR ROLE</span><span class="badge badge-cyan">LIBRARY</span></div>
           <h3>Real-time Chat Translation Library</h3>
           <p class="headline">An NLP library that translates chat messages in real time, so language stops being a wall between people.</p>
           <div class="metrics">
@@ -499,8 +662,11 @@ footer a:hover{color:var(--green)}
           </div>
           <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">ML APIs</span><span class="tag">Library design</span></div>
           <div class="proj-detail" id="d-translate">
-            <p><b>What it is:</b> a reusable translation layer for chat — messages are translated as they flow, designed to drop into a messaging product.</p>
-            <p><b>What it proves:</b> applied NLP beyond notebooks: latency-aware design, clean library APIs, and shipping AI as something other developers can build on.</p>
+            <h4>The problem</h4><p>In a multilingual country, chat breaks at the language barrier. Translation bolted on afterwards is slow and clunky; people need it inside the conversation, as messages flow.</p>
+            <h4>What he built</h4><p>A reusable real-time chat translation library — an NLP layer that translates messages in flow, designed to drop into a messaging product rather than live in a notebook.</p>
+            <h4>Stack</h4><p>Python, NLP and ML APIs, with a clean library interface other developers can build on.</p>
+            <h4>What it proves / learned</h4><p>Applied NLP beyond experiments: latency-aware design, API ergonomics, and shipping AI as infrastructure. Backed by Google Cloud ML APIs certifications.</p>
+            <h4>Status</h4><p><b>Library built.</b> Ask Vivek how the translation pipeline is structured.</p>
           </div>
           <div class="proj-foot">
             <span class="ticker-sym">VIVEK:NLP ▲</span>
@@ -508,8 +674,8 @@ footer a:hover{color:var(--green)}
           </div>
         </article>
 
-        <article class="proj" data-sector="game">
-          <div class="proj-top"><span class="q">Product launch · Unreal Engine</span><span class="badge badge-violet">CINEMATIC</span></div>
+        <article class="proj" data-sector="game" data-proj="troop">
+          <div class="proj-top"><span class="q">Product launch · Unreal Engine</span><span class="best-badge">★ BEST FIT FOR YOUR ROLE</span><span class="badge badge-violet">CINEMATIC</span></div>
           <h3>Sci-Fi Troop Assembly</h3>
           <p class="headline">A UE5 cinematic sequence — a sci-fi troop assembling, staged with game-engine lighting and camera work.</p>
           <div class="metrics">
@@ -519,8 +685,11 @@ footer a:hover{color:var(--green)}
           </div>
           <div class="tags"><span class="tag">Unreal Engine 5</span><span class="tag">Sequencer</span><span class="tag">Lighting</span><span class="tag">Worldbuilding</span></div>
           <div class="proj-detail" id="d-troop">
-            <p><b>What it is:</b> a real-time cinematic built in Unreal Engine 5 — composition, lighting and camera choreography in a sci-fi setting.</p>
-            <p><b>What it proves:</b> UE5 fluency beyond blueprints: scene staging, mood, and the patience to polish frames until they feel like film.</p>
+            <h4>The problem</h4><p>Game-engine scenes often look like tech demos. Making a real-time scene feel like film — mood, composition, camera language — is a different and harder craft.</p>
+            <h4>What he built</h4><p>Sci-Fi Troop Assembly: a UE5 cinematic sequence of a sci-fi troop assembling, staged with deliberate lighting, composition and camera choreography.</p>
+            <h4>Stack</h4><p>Unreal Engine 5 — Sequencer, real-time lighting and worldbuilding.</p>
+            <h4>What it proves / learned</h4><p>UE5 fluency beyond blueprints: scene staging, visual storytelling, and the patience to polish frames until they hold up as cinema.</p>
+            <h4>Status</h4><p><b>Cinematic complete.</b> Ask Vivek to walk you through the shots.</p>
           </div>
           <div class="proj-foot">
             <span class="ticker-sym">VIVEK:UE5 ▲</span>
@@ -528,8 +697,8 @@ footer a:hover{color:var(--green)}
           </div>
         </article>
 
-        <article class="proj" data-sector="game">
-          <div class="proj-top"><span class="q">Upcoming launch · Simulator</span><span class="badge badge-amber">IN DEVELOPMENT</span></div>
+        <article class="proj" data-sector="game" data-proj="tycoon">
+          <div class="proj-top"><span class="q">Upcoming launch · Simulator</span><span class="best-badge">★ BEST FIT FOR YOUR ROLE</span><span class="badge badge-amber">IN DEVELOPMENT</span></div>
           <h3>Armaments Tycoon</h3>
           <p class="headline">A first-person industrial simulator: run a defense contractor from parts production and QC to ports, convoys and army tenders.</p>
           <div class="metrics">
@@ -539,8 +708,11 @@ footer a:hover{color:var(--green)}
           </div>
           <div class="tags"><span class="tag">Unreal Engine 5</span><span class="tag">Simulation</span><span class="tag">Game design</span><span class="tag">Economy systems</span></div>
           <div class="proj-detail" id="d-tycoon">
-            <p><b>What it is:</b> Vivek's flagship in-progress game — a high-fidelity, hands-on simulator of the full weapon lifecycle: manufacture, quality control, logistics and bidding on country-army tenders.</p>
-            <p><b>What it proves:</b> long-horizon systems thinking — economy design, production pipelines and a GDD written before a line of gameplay. Honest status: in design/development, not yet shipped.</p>
+            <h4>The problem</h4><p>Simulator fans love hands-on systems — running a factory, a station, a business. Nobody has built that loop for the full lifecycle of a defense contractor.</p>
+            <h4>What he's building</h4><p>Armaments Tycoon: a first-person industrial simulator — parts production and assembly, quality control, ports and convoy delivery, and bidding on country-army tenders. Designed in a full GDD before gameplay.</p>
+            <h4>Stack</h4><p>Unreal Engine 5, simulation and economy systems design.</p>
+            <h4>What it proves / learned</h4><p>Long-horizon systems thinking: production pipelines, economy design, and scoping an ambitious game honestly — free assets only, design first, build in slices.</p>
+            <h4>Status</h4><p><b>In design / development — not yet shipped.</b> Stated plainly, because the prospectus doesn't inflate.</p>
           </div>
           <div class="proj-foot">
             <span class="ticker-sym">VIVEK:TYCOON ◆ upcoming</span>
@@ -610,6 +782,45 @@ footer a:hover{color:var(--green)}
             <h3><span class="rn">R5</span> Three sectors, one person</h3>
             <p>AI, backend and games is a wide mandate. <b>Mitigation:</b> that's the diversification story — point him at the intersection and he compounds.</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANALYST Q&A -->
+  <section class="block" id="analyst-qa">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker">Investor relations · live desk</p>
+          <h2>Ask the analyst desk</h2>
+          <p class="lede">Questions about projects, skills, education or hiring — answered instantly from the prospectus itself.</p>
+        </div>
+        <span class="badge badge-amber">SCRIPTED DEMO — NOT AN AI</span>
+      </div>
+      <div class="panel chat-panel">
+        <div class="chat-side">
+          <h3>How this desk works</h3>
+          <p>This is a <strong style="color:var(--ink)">scripted Q&amp;A</strong>: preset answers written from Vivek's real portfolio content, matched by keywords. No model, no invented facts — if it doesn't know, it says so and points you to email.</p>
+          <div class="q-chips" id="qChips" aria-label="Suggested questions">
+            <button type="button" class="q-chip">What has Vivek built?</button>
+            <button type="button" class="q-chip">Tell me about Penny</button>
+            <button type="button" class="q-chip">What's his AI experience?</button>
+            <button type="button" class="q-chip">Backend skills?</button>
+            <button type="button" class="q-chip">Unreal Engine work?</button>
+            <button type="button" class="q-chip">What is Armaments Tycoon?</button>
+            <button type="button" class="q-chip">Education &amp; certifications?</button>
+            <button type="button" class="q-chip">Is he available to hire?</button>
+            <button type="button" class="q-chip">Is this a real IPO?</button>
+          </div>
+        </div>
+        <div class="chat-main">
+          <div class="chat-log" id="chatLog" aria-live="polite" aria-label="Analyst desk conversation"></div>
+          <form class="chat-form" id="chatForm">
+            <label class="mono" for="chatInput" style="position:absolute;left:-9999px">Ask the analyst desk a question</label>
+            <input id="chatInput" type="text" autocomplete="off" placeholder="Ask about projects, skills, education, hiring…" maxlength="200">
+            <button class="btn btn-primary" type="submit">Ask →</button>
+          </form>
         </div>
       </div>
     </div>
@@ -686,7 +897,7 @@ footer a:hover{color:var(--green)}
         <h2>The bell is about to ring.<br><em>Invest = Hire Vivek.</em></h2>
         <p>Every portfolio says “hire me”. This one filed a prospectus. If your team needs AI, backend or game-engine firepower — get your allotment before someone else lists him.</p>
         <div class="final-ctas">
-          <a class="btn btn-primary" href="mailto:vivekviroja3@gmail.com?subject=Allotment%20request%20%E2%80%94%20hiring%20Vivek%20Viroja">✉ vivekviroja3@gmail.com</a>
+          <a class="btn btn-primary" id="finalCta" href="mailto:vivekviroja3@gmail.com?subject=Allotment%20request%20%E2%80%94%20hiring%20Vivek%20Viroja">✉ vivekviroja3@gmail.com</a>
           <a class="btn" href="https://www.linkedin.com/in/vivekviroja" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a class="btn" href="https://github.com/vivek9010" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
@@ -710,6 +921,11 @@ footer a:hover{color:var(--green)}
       </div>
     </div>
   </footer>
+  <div class="sticky-cta" aria-label="Hire Vivek">
+    <span class="sc-meta">SUBSCRIBED*<b id="stickyPct">12%</b></span>
+    <a href="#subscribe" id="stickyCta">Invest = Hire Vivek →</a>
+  </div>
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 </div>
 
 <!-- RECRUITER MODE -->
@@ -717,6 +933,7 @@ footer a:hover{color:var(--green)}
   <div class="rec-bar">
     <div class="wrap rec-bar-in">
       <strong>Recruiter Mode — plain resume, 30 seconds</strong>
+      <button class="btn btn-sm" type="button" data-print>Prospectus view</button>
       <button class="btn btn-primary btn-sm" type="button" id="backToIpo">← Back to the IPO</button>
     </div>
   </div>
@@ -728,6 +945,13 @@ footer a:hover{color:var(--green)}
       <a href="https://www.linkedin.com/in/vivekviroja" target="_blank" rel="noopener">linkedin.com/in/vivekviroja</a> ·
       <a href="https://github.com/vivek9010" target="_blank" rel="noopener">github.com/vivek9010</a>
     </p>
+    <div class="rec-actions">
+      <a class="primary" href="mailto:vivekviroja3@gmail.com?subject=Hiring%20Vivek%20Viroja">✉ Email Vivek</a>
+      <a class="ghost" href="https://www.linkedin.com/in/vivekviroja" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="ghost" href="https://github.com/vivek9010" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="ghost" type="button" data-print>Prospectus view</button>
+    </div>
+    <p class="print-hint" id="printHint">Print view is ready — if no dialog opened, press <strong>Ctrl+P</strong> (or <strong>⌘P</strong> on Mac), or use your browser's Share → Print. Only this clean resume prints.</p>
     <p>Developer working across AI systems, Python/FastAPI backends and Unreal Engine 5 — with shipped projects in each: a real-time NLP chat translation library, a React/TypeScript expense app, and a UE5 cinematic, plus a first-person industrial simulator in development.</p>
 
     <h2>Projects</h2>
@@ -1078,6 +1302,284 @@ footer a:hover{color:var(--green)}
     window.location.href = "mailto:vivekviroja3@gmail.com?subject=" +
       encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   });
+
+  /* ---------- v2: market status (IST) ---------- */
+  var msEl = document.getElementById("marketStatus");
+  function marketStatus(){
+    try{
+      var ist = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}));
+      var day = ist.getDay(), mins = ist.getHours()*60 + ist.getMinutes();
+      var open = day>=1 && day<=5 && mins>=555 && mins<930; /* 9:15–15:30 IST, Mon–Fri */
+      msEl.textContent = open ? "● Market open" : "○ Market closed · subscription still open";
+      msEl.classList.toggle("closed", !open);
+    }catch(e){ msEl.textContent = "Subscription open"; }
+  }
+  marketStatus(); setInterval(marketStatus, 60000);
+
+  /* ---------- v2: animated candlestick hero background ---------- */
+  (function(){
+    var cv = document.getElementById("candleCanvas");
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d"), W=0, H=0, candles=[], t=0, running=true;
+    function resize(){
+      var r = cv.parentElement.getBoundingClientRect();
+      W = cv.width = Math.max(320, Math.floor(r.width));
+      H = cv.height = Math.max(300, Math.floor(r.height));
+      seed();
+    }
+    function seed(){
+      candles = [];
+      var price = H*0.62, n = Math.ceil(W/26)+2;
+      for (var i=0;i<n;i++){
+        var drift = (Math.random()-0.56)*H*0.05;
+        var o = price, c = Math.max(H*0.16, Math.min(H*0.86, price+drift));
+        candles.push({o:o,c:c,hi:Math.min(o,c)-Math.random()*H*0.035,lo:Math.max(o,c)+Math.random()*H*0.035});
+        price = c;
+      }
+    }
+    function draw(offset){
+      ctx.clearRect(0,0,W,H);
+      ctx.strokeStyle = "rgba(29,42,61,.55)"; ctx.lineWidth = 1;
+      for (var gy=1;gy<6;gy++){ ctx.beginPath(); ctx.moveTo(0,H*gy/6); ctx.lineTo(W,H*gy/6); ctx.stroke(); }
+      var cw = 26;
+      candles.forEach(function(k,i){
+        var x = i*cw - offset, up = k.c < k.o;
+        ctx.strokeStyle = up ? "rgba(34,229,138,.75)" : "rgba(255,93,108,.6)";
+        ctx.fillStyle = up ? "rgba(34,229,138,.30)" : "rgba(255,93,108,.22)";
+        ctx.beginPath(); ctx.moveTo(x+8,k.hi); ctx.lineTo(x+8,k.lo); ctx.stroke();
+        var top = Math.min(k.o,k.c), h = Math.max(3, Math.abs(k.c-k.o));
+        ctx.fillRect(x, top, 16, h); ctx.strokeRect(x, top, 16, h);
+      });
+      /* rising trend line */
+      ctx.strokeStyle = "rgba(34,229,138,.5)"; ctx.lineWidth = 2; ctx.setLineDash([6,6]);
+      ctx.beginPath(); ctx.moveTo(0,H*0.78); ctx.lineTo(W,H*0.24); ctx.stroke(); ctx.setLineDash([]);
+    }
+    resize();
+    var rto; window.addEventListener("resize",function(){ clearTimeout(rto); rto=setTimeout(resize,180); });
+    if (reduced){ draw(0); return; }
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(function(en){ running = en[0].isIntersecting; }).observe(cv);
+    }
+    (function loop(){
+      requestAnimationFrame(loop);
+      if (!running || document.hidden) return;
+      t += 0.35;
+      if (t >= 26){
+        t = 0;
+        var last = candles[candles.length-1];
+        var o = last.c, c = Math.max(H*0.16, Math.min(H*0.86, o + (Math.random()-0.56)*H*0.05));
+        candles.push({o:o,c:c,hi:Math.min(o,c)-Math.random()*H*0.035,lo:Math.max(o,c)+Math.random()*H*0.035});
+        candles.shift();
+      }
+      draw(t);
+    })();
+  })();
+
+  /* ---------- v2: fictional subscription meter + toasts ---------- */
+  var sub = 12, subPrice = 248.6, seen = {}, milestones = [25,50,75,90];
+  var subPct=document.getElementById("subPct"), subFill=document.getElementById("subFill"),
+      subBar=document.getElementById("subBar"), subPriceEl=document.getElementById("subPrice"),
+      stickyPct=document.getElementById("stickyPct"), toastWrap=document.getElementById("toastWrap");
+  function toast(title, body){
+    var d = document.createElement("div"); d.className="toast";
+    var b = document.createElement("b"); b.textContent = title;
+    d.appendChild(b); d.appendChild(document.createTextNode(body));
+    toastWrap.appendChild(d);
+    setTimeout(function(){ d.style.opacity="0"; d.style.transition="opacity .4s"; }, 3600);
+    setTimeout(function(){ if (d.parentNode) d.parentNode.removeChild(d); }, 4100);
+  }
+  function bump(key, amount, label){
+    if (seen[key]) return; seen[key]=true;
+    var before = sub;
+    sub = Math.min(97, sub + amount);
+    subPrice = Math.round((subPrice + amount*0.9) * 10) / 10;
+    subPct.textContent = sub + "%";
+    subFill.style.width = sub + "%";
+    subBar.setAttribute("aria-valuenow", sub);
+    subPriceEl.textContent = "₹" + subPrice.toFixed(1);
+    if (stickyPct) stickyPct.textContent = sub + "%";
+    milestones.forEach(function(m){
+      if (before < m && sub >= m)
+        toast("SUBSCRIPTION " + m + "%* ", m>=90 ? "Almost fully subscribed — allotment is getting competitive. (Fictional, obviously.)"
+          : "The fictional book is filling as you read the prospectus. " + label);
+    });
+  }
+  if ("IntersectionObserver" in window){
+    var secMap = {chart:["sec-chart",10,"Growth chart reviewed."], allocation:["sec-alloc",10,"Asset allocation reviewed."],
+      projects:["sec-proj",10,"Quarterly results opened."], compliance:["sec-comp",8,"Filings & risk factors checked."],
+      "analyst-qa":["sec-qa",8,"Analyst desk visited."], faq:["sec-faq",8,"FAQ & subscription form reached."]};
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && secMap[en.target.id]){
+          var v = secMap[en.target.id]; bump(v[0], v[1], v[2]); io.unobserve(en.target);
+        }
+      });
+    }, {threshold:0.18});
+    Object.keys(secMap).forEach(function(id){ var el=document.getElementById(id); if (el) io.observe(el); });
+  }
+  document.querySelectorAll(".expand-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      bump("expand-"+btn.getAttribute("aria-controls"), 5, "Full disclosure read — diligence noted.");
+    });
+  });
+  document.querySelectorAll(".filter-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){ bump("filter", 3, "Sector filter used."); });
+  });
+
+  /* ---------- v2: role personalisation ---------- */
+  var ROLES = {
+    ai: { projects:["translate","penny","troop","tycoon"], best:["translate","penny"],
+      skills:["ml","python","react","ue5"], form:"AI Engineer",
+      title:"For an AI Engineer mandate: language is the product",
+      text:"Lead evidence: a real-time NLP chat translation library, Google Cloud ML APIs certifications, and Python/FastAPI underneath it all. Penny shows he can wrap AI in a product people actually use. The two best-fit results are now first in the results section.",
+      tags:["NLP","LLMs","Machine Learning","Python","ML APIs"],
+      note:"<b>Analyst note — AI mandate:</b> ML/NLP/LLMs re-ranked to the top holding. Translation library shipped, cloud ML certified — this is the growth engine of the portfolio.",
+      cta:"Invest in AI — Hire Vivek →" },
+    backend: { projects:["penny","translate","tycoon","troop"], best:["penny","translate"],
+      skills:["python","react","ml","ue5"], form:"Backend Developer (Python / FastAPI)",
+      title:"For a Backend mandate: Python, FastAPI, shipped products",
+      text:"Lead evidence: Penny built end-to-end (React/TypeScript + Firebase) and an NLP library designed as reusable infrastructure. Python and FastAPI are the core holding — clean APIs, real data, finished products.",
+      tags:["Python","FastAPI","REST APIs","Firebase","TypeScript"],
+      note:"<b>Analyst note — Backend mandate:</b> Python &amp; FastAPI stays the core holding, React/TypeScript second — a backend developer who can also ship the front end.",
+      cta:"Invest in Backend — Hire Vivek →" },
+    game: { projects:["troop","tycoon","penny","translate"], best:["troop","tycoon"],
+      skills:["ue5","python","ml","react"], form:"Game Developer (Unreal Engine 5)",
+      title:"For a Game Developer mandate: UE5 craft + systems ambition",
+      text:"Lead evidence: the Sci-Fi Troop Assembly cinematic (lighting, Sequencer, camera craft) and Armaments Tycoon — a first-person industrial simulator with a full GDD, in design/development. Python systems thinking comes free with the hire.",
+      tags:["Unreal Engine 5","Simulation","Game design","Cinematic","Python"],
+      note:"<b>Analyst note — Game mandate:</b> Unreal Engine 5 promoted to top holding. Cinematic shipped; the simulator is the moonshot already in development.",
+      cta:"Invest in Game Dev — Hire Vivek →" },
+    explore: { projects:["penny","translate","troop","tycoon"], best:[],
+      skills:["python","ml","react","ue5"], form:null,
+      title:"The full picture: one developer, three sectors",
+      text:"Penny (product), the chat translation library (AI), a UE5 cinematic and Armaments Tycoon in development — the diversification story in one scroll. Pick a role above and the strongest evidence for that mandate moves to the front.",
+      tags:["AI / ML","Python · FastAPI","Unreal Engine 5","React · TypeScript"],
+      note:"<b>Analyst note:</b> diversified across AI, backend and games — pick your hiring mandate above and this desk re-ranks the holdings for that role.",
+      cta:"Invest = Hire Vivek →" }
+  };
+  var projGrid = document.getElementById("projGrid");
+  var analystPanel = document.querySelector('[data-skill="python"]').parentElement;
+  function setRole(key){
+    var r = ROLES[key]; if (!r) return;
+    document.querySelectorAll(".role-btn").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-role")===key ? "true" : "false");
+    });
+    r.projects.forEach(function(id){
+      var card = projGrid.querySelector('[data-proj="'+id+'"]');
+      if (card){ card.classList.toggle("best-fit", r.best.indexOf(id) !== -1); projGrid.appendChild(card); }
+    });
+    var noteEl = document.getElementById("analystNote");
+    r.skills.forEach(function(sk, i){
+      var row = analystPanel.querySelector('[data-skill="'+sk+'"]');
+      if (row){ row.classList.toggle("top-pick", i===0 && key!=="explore"); analystPanel.insertBefore(row, noteEl); }
+    });
+    noteEl.innerHTML = r.note;
+    document.getElementById("rolePitchTitle").textContent = r.title;
+    document.getElementById("rolePitchText").textContent = r.text;
+    document.getElementById("rolePitchTags").innerHTML =
+      r.tags.map(function(t){ return '<span class="tag">'+t+"</span>"; }).join("");
+    document.getElementById("heroCta").textContent = r.cta;
+    var sc = document.getElementById("stickyCta"); if (sc) sc.textContent = r.cta;
+    if (r.form) document.getElementById("fRole").value = r.form;
+    if (key !== "explore") bump("role-"+key, 8, "Mandate declared — prospectus personalised for you.");
+  }
+  document.querySelectorAll(".role-btn").forEach(function(b){
+    b.addEventListener("click", function(){ setRole(b.getAttribute("data-role")); });
+  });
+
+  /* ---------- v2: timeline tied to chart ---------- */
+  document.querySelectorAll(".tl-item").forEach(function(item){
+    item.addEventListener("click", function(){
+      document.getElementById("rangeAll").click();
+      var chip = chips.children[parseInt(item.getAttribute("data-point"),10)];
+      if (chip) chip.click();
+      bump("timeline", 4, "Timeline milestone inspected.");
+    });
+  });
+
+  /* ---------- v2: scripted analyst Q&A (not an AI) ---------- */
+  var chatLog = document.getElementById("chatLog");
+  function addMsg(text, who){
+    var d = document.createElement("div");
+    d.className = "msg " + (who === "you" ? "user" : "bot");
+    var w = document.createElement("span"); w.className = "who";
+    w.textContent = who === "you" ? "You · investor" : "Analyst desk · scripted";
+    d.appendChild(w); d.appendChild(document.createTextNode(text));
+    chatLog.appendChild(d);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+  var ANSWERS = [
+    {k:["penny","expense"], a:"Penny is Vivek's expense app — React + TypeScript with Firebase, built end-to-end as a complete product that turns everyday spending into a clear, glanceable picture. It's the 'product launch' in the results section; expand its Full disclosure for the case study."},
+    {k:["translat","nlp","chat","language"], a:"The Real-time Chat Translation Library is an NLP layer that translates chat messages as they flow, designed to drop into a messaging product. Built in Python with ML APIs — applied AI shipped as reusable infrastructure, not a notebook demo."},
+    {k:["tycoon","armament","simulator"], a:"Armaments Tycoon is Vivek's flagship game in design/development: a first-person industrial simulator where you run a defense contractor — parts production, assembly, QC, ports, convoys and bidding on country-army tenders. Honest status: not yet shipped; the GDD and systems design come first."},
+    {k:["unreal","ue5","game","cinematic","troop"], a:"In Unreal Engine 5, Vivek has completed Sci-Fi Troop Assembly, a real-time cinematic with staged lighting and camera choreography. Armaments Tycoon, a first-person industrial simulator, is in design/development. UE5 is rated 'Accumulate' on the analyst desk — shipped craft, bigger launch coming."},
+    {k:["built","project","portfolio","work","ship"], a:"Four product lines: 1) Penny — React/TypeScript/Firebase expense app (shipped). 2) Real-time Chat Translation Library — Python/NLP (library built). 3) Sci-Fi Troop Assembly — UE5 cinematic (complete). 4) Armaments Tycoon — UE5 industrial simulator (in development). Scroll to 'The results are in' and expand any Full disclosure."},
+    {k:["ai","ml","machine learning","llm","artificial"], a:"AI is the largest allocation (38% of focus): an NLP translation library shipped, Google Cloud ML APIs certifications, and LLM systems as the current frontier — all on a Python/FastAPI base. Pick 'AI Engineer' in the role selector above and the page re-ranks itself around that evidence."},
+    {k:["backend","fastapi","api","server","python"], a:"Backend is the core holding: Python and FastAPI services, clean API design, Firebase where it fits, and React/TypeScript to ship the front end too — Penny proves the full loop end-to-end."},
+    {k:["skill","stack","tech","know"], a:"Core stack: Python, FastAPI, Machine Learning, NLP, LLMs, React, TypeScript, Firebase and Unreal Engine 5. The asset-allocation donut above shows the focus split: AI/ML 38%, Backend 34%, Game Dev 28% (a metaphor for focus, not a measurement)."},
+    {k:["education","degree","diploma","college","university","certif","study","b.tech","btech"], a:"Diploma in Computer Science, Atmiya/GTU (2020–2023), then a D2D B.Tech in CSE at Parul University (2023–2026). Plus Google Cloud certifications in ML APIs. All filed under 'Compliance & risk factors'."},
+    {k:["hire","available","availab","job","role","apply","subscribe","contact","email","reach","interview"], a:"Subscription is open: Vivek is looking for AI Engineer, Backend Developer (Python/FastAPI) or Game Developer (UE5) roles. Fastest route — email vivekviroja3@gmail.com, or use the 'Apply for allotment' form below, which composes that email for you. LinkedIn and GitHub links are in the footer."},
+    {k:["real ipo","real","share","stock","invest","buy","price","money","return"], a:"Straight answer: no, this is not a real IPO. VIVEK LTD is fictional, there are no shares and no returns — every price and rating here is a metaphor for skills and projects. The only real offer is a developer looking for his next team."},
+    {k:["experience","years","fresher","senior","junior"], a:"Vivek is early-career — that's risk factor R1, stated openly in the prospectus. The mitigation: current-stack skills across AI, backend and UE5, three finished pieces of work, and a B.Tech completing in 2026 on top of a completed diploma."},
+    {k:["who","vivek","about","himself"], a:"Vivek Viroja is a developer across three sectors — AI systems, Python/FastAPI backends and Unreal Engine 5 worlds. This whole page is his prospectus: growth chart, results, filings and risk factors included."},
+    {k:["resume","cv","print","pdf"], a:"Tap 'Recruiter Mode · 30 sec' at the top for the plain resume, or 'Prospectus view' — then Ctrl/Cmd+P prints only that clean one-page resume, ready to save as PDF."},
+    {k:["hello","hi","hey"], a:"Hello, investor. Ask me about Vivek's projects, skills, education or availability — or tap one of the suggested questions. (Scripted desk, honest answers.)"}
+  ];
+  function answer(q){
+    var s = " " + q.toLowerCase() + " ";
+    for (var i=0;i<ANSWERS.length;i++){
+      for (var j=0;j<ANSWERS[i].k.length;j++){
+        if (s.indexOf(ANSWERS[i].k[j]) !== -1) return ANSWERS[i].a;
+      }
+    }
+    return "That one's outside my script — I'm a scripted desk, not an AI, so I only answer from the prospectus. Try asking about projects, Penny, AI/backend/game skills, education, or hiring. For anything else, email vivekviroja3@gmail.com and Vivek himself will answer.";
+  }
+  function ask(q){
+    if (!q.trim()) return;
+    addMsg(q, "you");
+    bump("chat", 6, "Analyst desk consulted.");
+    setTimeout(function(){ addMsg(answer(q), "bot"); }, reduced ? 0 : 350);
+  }
+  addMsg("Welcome to the analyst desk. I'm scripted — preset answers from Vivek's real portfolio, no AI involved. Ask about his projects, skills, education or how to hire him.", "bot");
+  document.getElementById("chatForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var inp = document.getElementById("chatInput");
+    ask(inp.value); inp.value = "";
+  });
+  document.querySelectorAll(".q-chip").forEach(function(chip){
+    chip.addEventListener("click", function(){ ask(chip.textContent.trim()); });
+  });
+
+  /* ---------- v2: sticky CTA reveal ---------- */
+  (function(){
+    var bar = document.querySelector(".sticky-cta");
+    if (!bar) return;
+    var nearEnd = false;
+    function update(){ bar.classList.toggle("show", window.scrollY > 640 && !nearEnd); }
+    window.addEventListener("scroll", update, {passive:true});
+    if ("IntersectionObserver" in window){
+      var io2 = new IntersectionObserver(function(en){
+        nearEnd = en.some(function(e){ return e.isIntersecting; }) ||
+          ["subscribe"].some(function(id){ var el=document.getElementById(id); if(!el) return false;
+            var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; });
+        update();
+      }, {threshold:0.05});
+      ["subscribe"].forEach(function(id){ var el=document.getElementById(id); if(el) io2.observe(el); });
+      var fin=document.querySelector(".final"); if(fin) io2.observe(fin);
+    }
+    update();
+  })();
+
+  /* ---------- v2: prospectus view ---------- */
+  document.querySelectorAll("[data-print]").forEach(function(b){
+    b.addEventListener("click", function(){
+      setMode(true);
+      var hint = document.getElementById("printHint");
+      if (hint) hint.classList.add("show");
+      /* print-clean layout: user prints from browser (Ctrl/Cmd+P) */
+    });
+  });
+
 })();
 </script>
 </body>
